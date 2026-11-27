@@ -5,6 +5,12 @@ import { fileURLToPath } from "node:url";
 // Check the published files independently of the renderer and its route table.
 const output = resolve(dirname(fileURLToPath(import.meta.url)), "../dist");
 const origin = "https://pritishsaha92.github.io";
+// This separately deployed GitHub Pages project shares the portfolio's origin.
+// Its article and paper are remote resources, not files generated into this dist.
+const separatelyHostedUrls = new Set([
+  `${origin}/predictive-is-not-actionable/`,
+  `${origin}/predictive-is-not-actionable/assets/paper/grpo-reward-shaping.pdf`,
+]);
 const pages = new Map([
   ["/", "Pritish Saha — Machine learning & research"],
   ["/research/", "Research · Pritish Saha"],
@@ -68,7 +74,7 @@ async function checkReferences(document, path) {
         check(false, `${path}: invalid URL ${reference}`);
         continue;
       }
-      if (url.origin !== origin) continue;
+      if (url.origin !== origin || separatelyHostedUrls.has(url.href)) continue;
       check(!url.hash.startsWith("#/"), `${path}: legacy hash route remains: ${reference}`);
       if (name === "a" && pages.has(`${url.pathname}/`)) {
         check(false, `${path}: page link needs a trailing slash: ${reference}`);

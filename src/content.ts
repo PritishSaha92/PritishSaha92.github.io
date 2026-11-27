@@ -1,3 +1,5 @@
+import { btpLinks } from "./research-content";
+
 export type LinkItem = {
   label: string;
   href: string;
@@ -29,7 +31,7 @@ export const updates = [
   {
     date: "Nov 2026",
     dateTime: "2026-11",
-    text: "I submitted my bachelor’s thesis paper on reward shaping and credit assignment in GRPO to the MATH4AI workshop at AAAI 2027.",
+    text: "I released the code and an illustrated explanation of my bachelor’s thesis work on reward shaping in GRPO.",
   },
   {
     date: "Jul 2026",
@@ -53,10 +55,7 @@ export const publications = [
     role: "Author",
     description:
       "I examine what reward shaping changes after group normalization. Shuffling penalties can preserve alignment with correctness while changing training gradients, exposing a gap between outcome discrimination and credit assignment.",
-    links: [
-      { label: "Manuscript on OpenReview", href: "https://openreview.net/forum?id=9MBGtZ4dvo" },
-      { label: "Workshop", href: "https://sites.google.com/view/math4aiworkshop2027/call-of-papers" },
-    ],
+    links: btpLinks,
   },
   {
     year: "2026",
@@ -112,9 +111,7 @@ export const experiences = [
     place: "Complex Networks Research Group (CNeRG), IIT Kharagpur · Prof. Pawan Goyal",
     description:
       "I studied learning signals for mathematical reasoning using GRPO and LoRA. The work led to a manuscript auditing how reward shaping changes credit assignment after group normalization, now submitted to MATH4AI at AAAI 2027.",
-    links: [
-      { label: "Manuscript on OpenReview", href: "https://openreview.net/forum?id=9MBGtZ4dvo" },
-    ],
+    links: btpLinks,
   },
   {
     period: "Mar 2025–Jul 2026",

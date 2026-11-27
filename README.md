@@ -21,6 +21,7 @@ The build checks TypeScript, bundles the site, renders all seven pages and a 404
 ## Editing the portfolio
 
 - `src/research-content.ts`: research themes, public project summaries, status, and a brief ongoing thesis note. Use stable project IDs for section links. Keep unpublished hypotheses, experiment protocols, and future proposals out of public source files.
+- BTP resource links are shared through `btpLinks` in `src/research-content.ts`. The illustrated article and its paper live in the separately deployed `predictive-is-not-actionable` project; this portfolio links to them without copying or rebuilding that project.
 - `src/content.ts`: primary contact email, publications, experience, applied projects, tools, and dated updates; re-exports the research content. The footer and email links use the shared `contactEmail` value.
 - `src/pages/HomePage.tsx`: introduction, research focus, four selected research summaries, and recent updates. Keep these aligned with the detailed research entries.
 - `src/pages/BackgroundPage.tsx`: education, interests, grouped skills, and ongoing systems learning.

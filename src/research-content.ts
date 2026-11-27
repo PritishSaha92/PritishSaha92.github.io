@@ -1,5 +1,15 @@
 import type { LinkItem } from "./content";
 
+export const btpLinks: LinkItem[] = [
+  {
+    label: "Paper",
+    href: "https://pritishsaha92.github.io/predictive-is-not-actionable/assets/paper/grpo-reward-shaping.pdf",
+  },
+  { label: "Code", href: "https://github.com/PritishSaha92/grpo-reward-shaping" },
+  { label: "Illustrated article", href: "https://pritishsaha92.github.io/predictive-is-not-actionable/" },
+  { label: "OpenReview", href: "https://openreview.net/forum?id=9MBGtZ4dvo" },
+];
+
 export type ResearchProject = {
   id: string;
   shortTitle: string;
@@ -83,10 +93,7 @@ export const researchProjects: ResearchProject[] = [
       label: "Current status",
       text: "Submitted to the MATH4AI workshop at AAAI 2027.",
     },
-    links: [
-      { label: "Manuscript on OpenReview", href: "https://openreview.net/forum?id=9MBGtZ4dvo" },
-      { label: "Earlier BTP presentation", href: "/data/BTP2_ppt.pdf" },
-    ],
+    links: btpLinks,
   },
   {
     id: "predictive-state",
