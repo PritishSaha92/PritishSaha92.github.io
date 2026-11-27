@@ -30,6 +30,8 @@ The build checks TypeScript, bundles the site, renders all seven pages and a 404
 - `src/main.tsx`: browser hydration and compatibility with previously shared hash links.
 - `src/styles.css` and `src/detail-pages.css`: design and responsive layouts.
 - `data/Pritish_CV.pdf`: downloadable CV. Replace the file to update it.
+- The local research statement and statement of purpose in `data/` are ignored by Git and excluded from the public asset list.
+- `images/research/grpo-credit-assignment.png`: standalone export of the BTP paper’s gradient-replay figure. The local `paper-source/` folder is ignored and is not needed to build or deploy the website.
 - `scripts/copy-assets.mjs`: images and documents included in production. Add new referenced assets here.
 - `scripts/check-build.mjs`: checks for generated HTML, navigation, metadata, and allowed public assets. Update the expected pages or assets here when intentionally adding them.
 - `public/fonts/`: locally served fonts and their SIL Open Font License files.

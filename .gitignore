@@ -1,5 +1,7 @@
 data/LoR Pawan Goyal.pdf
 data/LOR Amitava Das.pdf
+/data/Pritish_Saha_Research_Statement.pdf
+/data/Pritish_Saha_Statement_of_Purpose.pdf
 images/Formal_Pic.jpg
 images/InFormal_Pic_3.jpg
 images/research/_grit_candidates/
@@ -8,6 +10,7 @@ dist/
 .preview/
 /Work/
 /MTP/
+/paper-source/
 /Safe Gen AI/
 .vite/
 npm-debug.log*

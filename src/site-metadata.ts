@@ -11,7 +11,7 @@ export const pages = [
     path: "/research/",
     title: "Research · Pritish Saha",
     description:
-      "Research on reinforcement learning, mathematical reasoning, model representations, and memory: LaViDA, MARS, Mixture of Chapters, GRIT, and my current thesis.",
+      "Research on reward shaping and credit assignment, predictive memory, structured reinforcement learning, and efficient model adaptation.",
   },
   {
     path: "/projects/",
@@ -35,7 +35,7 @@ export const pages = [
     path: "/publications/",
     title: "Publications · Pritish Saha",
     description:
-      "Papers and preprints by Pritish Saha, including Mixture of Chapters and GRIT, with links to the original publications and code.",
+      "Papers and manuscripts by Pritish Saha on reward shaping in GRPO, Mixture of Chapters, and GRIT, with submission status and source links.",
   },
   {
     path: "/cv/",

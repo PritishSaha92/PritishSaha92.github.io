@@ -27,6 +27,11 @@ export const interests = [
 
 export const updates = [
   {
+    date: "Nov 2026",
+    dateTime: "2026-11",
+    text: "I submitted my bachelor’s thesis paper on reward shaping and credit assignment in GRPO to the MATH4AI workshop at AAAI 2027.",
+  },
+  {
     date: "Jul 2026",
     dateTime: "2026-07",
     text: "I finished my internships at RAAPID INC and Axis Bank, where I worked on fine-tuning, clinical NLP, and transaction graphs.",
@@ -42,7 +47,21 @@ export const updates = [
 export const publications = [
   {
     year: "2026",
+    title: "What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO",
+    status: "Submitted",
+    venue: "MATH4AI · AAAI 2027 workshop submission",
+    role: "Author",
+    description:
+      "I examine what reward shaping changes after group normalization. Shuffling penalties can preserve alignment with correctness while changing training gradients, exposing a gap between outcome discrimination and credit assignment.",
+    links: [
+      { label: "Manuscript on OpenReview", href: "https://openreview.net/forum?id=9MBGtZ4dvo" },
+      { label: "Workshop", href: "https://sites.google.com/view/math4aiworkshop2027/call-of-papers" },
+    ],
+  },
+  {
+    year: "2026",
     title: "Mixture of Chapters: Scaling Learnt Memory in Transformers",
+    status: "Workshop paper",
     venue: "ICLR 2026 NFAM Workshop",
     role: "Co-author",
     description:
@@ -57,6 +76,7 @@ export const publications = [
     year: "2026",
     title:
       "GRIT: Geometry-Aware PEFT with K-FAC Preconditioning, Fisher-Guided Reprojection, and Dynamic Rank Adaptation",
+    status: "Preprint",
     venue: "arXiv preprint",
     role: "First author",
     description:
@@ -73,25 +93,35 @@ export const publications = [
 
 export const experiences = [
   {
+    period: "Aug 2026–Present",
+    title: "Master’s Thesis",
+    place: "Industrial and Systems Engineering, IIT Kharagpur · Prof. Sri Krishna Kumar",
+    description:
+      "I study how problem structure helps RL agents coordinate decisions, using maintenance planning as a test case. I built a recurrent controller and evaluate it against learned and rule-based alternatives, examining which gains come from the representation and which depend on training.",
+  },
+  {
     period: "Dec 2025–Present",
     title: "MARS 4.0 Fellow",
     place: "Cambridge AI Safety Hub · Prof. Fernando Rosas · Hybrid",
     description:
-      "I study how transformers represent predictive state, using environments where the correct Bayesian beliefs can be computed exactly.",
+      "I study how RL adapts predictive memory for decisions and new goals. My work includes transformer representation probes, exact Bayesian filters, and control benchmarks for decisions under partial observability.",
   },
   {
     period: "Jul 2025–May 2026",
-    title: "Research Intern",
+    title: "Bachelor’s Thesis",
     place: "Complex Networks Research Group (CNeRG), IIT Kharagpur · Prof. Pawan Goyal",
     description:
-      "I built and evaluated LaViDA to test whether hidden-state information can help mathematical-reasoning models learn with GRPO.",
+      "I studied learning signals for mathematical reasoning using GRPO and LoRA. The work led to a manuscript auditing how reward shaping changes credit assignment after group normalization, now submitted to MATH4AI at AAAI 2027.",
+    links: [
+      { label: "Manuscript on OpenReview", href: "https://openreview.net/forum?id=9MBGtZ4dvo" },
+    ],
   },
   {
     period: "Mar 2025–Jul 2026",
     title: "Research Intern",
     place: "RAAPID INC · Prof. Amitava Das · Remote",
     description:
-      "I developed GRIT for parameter-efficient fine-tuning. I also worked on clinical named-entity recognition, rebuilding the evaluation pipeline and adding checks for malformed outputs and incorrect text spans.",
+      "I developed GRIT for parameter-efficient fine-tuning and prototyped Triton kernels and CUDA scheduling for its optimization. I also worked on clinical named-entity recognition, rebuilding the evaluation pipeline and adding checks for malformed outputs and incorrect text spans.",
     links: [
       {
         label: "Research",

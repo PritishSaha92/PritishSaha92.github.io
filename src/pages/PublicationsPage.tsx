@@ -5,8 +5,8 @@ import "../detail-pages.css";
 function PublicationsPage() {
   return (
     <>
-      <PageHeader eyebrow="Publications" title="Papers & preprints">
-        <p>My papers on learned memory and efficient fine-tuning, with links to the available code.</p>
+      <PageHeader eyebrow="Publications" title="Papers & manuscripts">
+        <p>Work on reward shaping, learned memory, and efficient adaptation.</p>
       </PageHeader>
 
       <section className="dp-publication-list" aria-label="Publication list">
@@ -16,7 +16,7 @@ function PublicationsPage() {
             <div>
               <div className="dp-publication-labels">
                 <span className="dp-status">
-                  {publication.venue.includes("preprint") ? "Preprint" : "Workshop paper"}
+                  {publication.status}
                 </span>
                 <span>{publication.role}</span>
               </div>

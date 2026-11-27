@@ -13,6 +13,7 @@ const publicAssets = [
   "images/research/axis-collector-ring.png",
   "images/research/mars-observation-regimes.png",
   "images/research/grit-pipeline.png",
+  "images/research/grpo-credit-assignment.png",
   "images/research/moc-architecture.jpg",
 ];
 

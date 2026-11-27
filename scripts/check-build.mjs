@@ -148,6 +148,7 @@ const publicFiles = new Set([
   "images/research/pritish-saha-informal.jpg", "images/research/pritish-saha-formal.jpg",
   "images/research/axis-collector-ring.png", "images/research/mars-observation-regimes.png",
   "images/research/grit-pipeline.png", "images/research/moc-architecture.jpg",
+  "images/research/grpo-credit-assignment.png",
 ]);
 async function inspectFiles(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {

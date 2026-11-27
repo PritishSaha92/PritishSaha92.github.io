@@ -8,8 +8,8 @@ function ExperiencePage() {
     <>
       <PageHeader eyebrow="Experience" title="Research groups & internships">
         <p>
-          I’ve worked with research groups and industry teams on model representations, fine-tuning, clinical
-          NLP, and fraud detection.
+          My work spans reinforcement learning, model adaptation, and the systems needed to train and
+          evaluate them, alongside projects in clinical NLP and fraud detection.
         </p>
       </PageHeader>
 

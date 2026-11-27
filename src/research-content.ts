@@ -24,7 +24,7 @@ export const researchFocus = [
     title: "State, memory, and model internals",
     question: "What is worth remembering?",
     description:
-      "I’m interested in what RL agents learn to remember, how they use that memory to make decisions, and whether it stays useful as tasks change.",
+      "I’m interested in how reinforcement learning changes an agent’s memory, how that memory guides decisions, and whether it stays useful when goals change.",
     tags: ["belief states", "representation analysis", "agent memory"],
     links: [
       { label: "MARS", to: "/research/#predictive-state" },
@@ -35,9 +35,9 @@ export const researchFocus = [
     title: "Reinforcement learning for reasoning",
     question: "What makes a signal useful for reasoning?",
     description:
-      "I study whether a model’s hidden states can provide useful learning signals beyond a right or wrong final answer. I’m also interested in how agents learn reasoning skills from their own experience and combine them to solve new problems.",
+      "I study how learning signals assign credit to a model’s reasoning, and what evidence shows that they help it learn. I’m also interested in how agents learn reasoning skills from experience and combine them to solve new problems.",
     tags: ["RL", "reasoning", "credit assignment"],
-    links: [{ label: "LaViDA / bachelor’s thesis", to: "/research/#lavida" }],
+    links: [{ label: "Bachelor’s thesis", to: "/research/#lavida" }],
   },
   {
     title: "Structure and coordination in RL",
@@ -60,36 +60,46 @@ export const currentResearch = {
 export const researchProjects: ResearchProject[] = [
   {
     id: "lavida",
-    shortTitle: "LaViDA",
-    status: "Bachelor’s thesis · Paper in preparation",
+    shortTitle: "Reward shaping in GRPO",
+    status: "Bachelor’s thesis · Manuscript submitted",
     organization: "Complex Networks Research Group · IIT Kharagpur · Prof. Pawan Goyal",
-    title: "LaViDA: learning signals for reasoning",
-    question: "Can a model’s hidden states provide a useful signal for learning?",
+    title: "Reward shaping and credit assignment",
+    question: "What does a reward signal change about how a model learns?",
     summary:
-      "In my bachelor’s thesis, I studied representation-based learning signals for mathematical reasoning. I wanted to understand when information in a model’s hidden states can help it learn, beyond predicting whether an answer is correct.",
+      "My bachelor’s thesis led to a study of what reward shaping adds after GRPO normalizes rewards. I examine how rewards assign credit to mathematical answers, and why agreement with correctness alone does not tell us how a signal changes learning.",
     bullets: [
-      "I built a Qwen2.5-Math-7B training and evaluation pipeline using LoRA, TRL, and vLLM.",
-      "I compared these signals with GRPO trained only on final-answer rewards, and examined why promising diagnostics did not always lead to better learning.",
+      "I trained Qwen2.5-Math-7B with GRPO and LoRA, then audited reward shaping on 4,000 MATH-500 completions.",
+      "I derived a random-assignment reference for reward-shaping gradients. In a fixed-checkpoint replay, shuffling penalties among wrong answers preserved alignment with correctness while changing the gradients. This measures credit assignment, not an improvement in reasoning performance.",
     ],
     tags: ["reinforcement learning", "mathematical reasoning", "credit assignment"],
+    image: "/images/research/grpo-credit-assignment.png",
+    imageWidth: 1485,
+    imageHeight: 648,
+    imageAlt:
+      "Two-panel gradient audit: penalty shuffles change residual-gradient direction; learned and length-based penalties are compared with their own exact random-assignment references.",
+    caption:
+      "Fixed-checkpoint replay across 185 mixed groups. Gray points shuffle penalties among incorrect answers, preserving alignment with correctness while changing gradients. The right panel compares each rule’s squared residual-gradient norm with its own random-assignment expectation. These measurements do not establish better reasoning performance.",
     note: {
       label: "Current status",
-      text: "I’m preparing the paper and completing further evaluations.",
+      text: "Submitted to the MATH4AI workshop at AAAI 2027.",
     },
-    links: [{ label: "Earlier BTP presentation", href: "/data/BTP2_ppt.pdf" }],
+    links: [
+      { label: "Manuscript on OpenReview", href: "https://openreview.net/forum?id=9MBGtZ4dvo" },
+      { label: "Earlier BTP presentation", href: "/data/BTP2_ppt.pdf" },
+    ],
   },
   {
     id: "predictive-state",
     shortTitle: "MARS",
     status: "MARS 4.0 · Ongoing research",
     organization: "Cambridge AI Safety Hub · Prof. Fernando Rosas",
-    title: "Predictive state in sequence models",
-    question: "What information about the environment does a model keep?",
+    title: "Predictive memory for decisions",
+    question: "What happens to an agent’s memory when its rewards change?",
     summary:
-      "Through MARS, I study what sequence models learn about environments they can only partly observe. I use small environments where the correct beliefs can be calculated exactly, so there is a clear reference for what the model represents.",
+      "Through MARS, I’m studying how reinforcement learning adapts predictive memory for decisions, and whether that memory retains information useful for other goals. I use environments with exact belief and control benchmarks to distinguish what a model represents from what it uses.",
     bullets: [
-      "I built the environments and Bayesian filters used in these representation studies.",
-      "In small, fully observed transformer prediction pilots, Bayesian beliefs were decoded at R² = 0.985–0.997, above shuffled and untrained controls.",
+      "In earlier sequence-prediction experiments, probes recovered Bayesian hidden-state probabilities from four-layer transformers given input and output streams (R² = 0.985–0.997). Being able to read these beliefs does not establish that a model uses them for decisions.",
+      "I built exact Bayesian filters and optimal-policy benchmarks for a task where an agent can pay for another observation or stop and decide.",
     ],
     tags: ["predictive state", "representation analysis", "memory"],
     image: "/images/research/mars-observation-regimes.png",

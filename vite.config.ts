@@ -16,6 +16,7 @@ export default defineConfig(({ isPreview }) => ({
         "**/.git/**",
         "**/Work/**",
         "**/MTP/**",
+        "**/paper-source/**",
         "**/Safe Gen AI/**",
         "**/.preview/**",
       ],

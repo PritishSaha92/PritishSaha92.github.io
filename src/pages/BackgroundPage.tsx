@@ -83,11 +83,11 @@ function BackgroundPage() {
           What interests me
         </h2>
         <div className="dp-about-content">
-          <p className="dp-interest-statement">What does a model need to remember to make a good decision?</p>
+          <p className="dp-interest-statement">What changes when a model learns from reward?</p>
           <p>
-            This question comes up in different forms across my work: learning to reason, representing a
-            partially observed environment, and retaining knowledge during fine-tuning. I’m also interested in
-            how agents coordinate decisions over time and when they should seek more information.
+            I look at how learning signals affect training, what an agent’s memory retains, and how known
+            problem structure helps it make decisions. Across these questions, I want to connect what we
+            can measure inside a model to how it actually behaves.
           </p>
         </div>
       </section>

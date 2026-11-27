@@ -6,12 +6,12 @@ import { researchFocus, updates } from "../content";
 const selectedWork = [
   {
     number: "01",
-    category: "Bachelor’s thesis · Paper in preparation",
-    title: "Learning signals for mathematical reasoning",
-    name: "LaViDA",
+    category: "Bachelor’s thesis · Manuscript submitted",
+    title: "Reward shaping for mathematical reasoning",
+    name: "Credit assignment in GRPO",
     description:
-      "For my bachelor’s thesis, I studied whether a model’s hidden states can help it learn to solve maths problems, beyond rewarding correct final answers.",
-    result: "Thesis completed; paper in preparation.",
+      "I study what reward shaping changes after GRPO normalizes rewards, and why agreement with correctness alone does not explain which answers receive credit.",
+    result: "Submitted to MATH4AI at AAAI 2027.",
     route: "/research/#lavida",
     tags: ["RL for reasoning", "Credit assignment"],
     image: undefined,
@@ -20,11 +20,11 @@ const selectedWork = [
   {
     number: "02",
     category: "MARS 4.0 · Ongoing research",
-    title: "How models represent what they observe",
-    name: "Predictive-state representations",
+    title: "What memory retains as an agent learns",
+    name: "Predictive memory for decisions",
     description:
-      "Through MARS, I study what sequence models learn about environments they can only partly observe, using exact Bayesian beliefs as a reference.",
-    result: "Completed work includes analytical environments and transformer prediction pilots.",
+      "Through MARS, I’m studying how RL changes predictive memory, and whether the information it retains remains useful for decisions and new goals.",
+    result: "Built representation probes and exact belief and control benchmarks.",
     image: "/images/research/mars-observation-regimes.png",
     alt: "Exact belief geometry under different observation regimes",
     route: "/research/#predictive-state",
@@ -84,9 +84,9 @@ function HomePage() {
             reason, and remember.
           </p>
           <p className="hero-bio">
-            I’m a final-year dual-degree student at IIT Kharagpur, working on reinforcement learning and model
-            memory. I’m interested in what models learn beyond getting an answer right, and how they use that
-            information to make decisions.
+            I’m a final-year dual-degree student at IIT Kharagpur, working on reinforcement learning and
+            post-training. I’m interested in how learning signals, memory, and problem structure shape
+            the decisions models make.
           </p>
           <div className="hero-actions">
             <a className="button" href="#research-focus" onClick={exploreResearch}>
@@ -204,17 +204,17 @@ function HomePage() {
                 ) : (
                   <div
                     className="credit-diagram"
-                    aria-label="Research question: how a representation signal becomes credit and then a policy update"
+                    aria-label="Reward shaping audit: from rewards through normalized advantages to training gradients"
                   >
-                    <span>Representation signal</span>
+                    <span>Rewards</span>
                     <span className="credit-arrow" aria-hidden="true">
                       ↓
                     </span>
-                    <span>Useful credit</span>
+                    <span>Normalized advantages</span>
                     <span className="credit-arrow" aria-hidden="true">
                       ↓
                     </span>
-                    <span>Policy update</span>
+                    <span>Training gradients</span>
                   </div>
                 )}
                 <span className="work-visual-caption">
