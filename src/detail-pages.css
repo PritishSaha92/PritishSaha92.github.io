@@ -24,7 +24,11 @@ figcaption {
 .entry h2 { font-size: 1.27rem; margin-bottom: .32rem; }
 .entry p { margin-top: .62rem; }
 .entry li + li { margin-top: .3rem; }
-.timeline { grid-template-columns: 9.4rem minmax(0, 1fr); }
+.timeline {
+  display: grid;
+  grid-template-columns: 9.4rem minmax(0, 1fr);
+  gap: .35rem 1rem;
+}
 .timeline .meta { padding-top: .12rem; }
 .where, .authors { font-size: .94rem; }
 .where { color: var(--muted); }

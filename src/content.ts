@@ -1,4 +1,4 @@
-import { articles, btpLinks } from "./research-content";
+import { articles, btpLinks, gritPreprint } from "./research-content";
 
 export type LinkItem = {
   label: string;
@@ -71,7 +71,7 @@ export const publications = [
     description:
       "GRIT uses curvature information to guide low-rank updates and allocate adapter capacity during fine-tuning.",
     links: [
-      { label: "Preprint", href: "https://arxiv.org/abs/2601.00231" },
+      gritPreprint,
       {
         label: "RAAPID article",
         href: "https://www.raapidinc.com/labs/grit-geometry-aware-peft-kfac-fisher-rank-adaptation/",
@@ -109,10 +109,15 @@ export const experiences = [
     id: "raapid",
     place: "RAAPID INC · Prof. Amitava Das · Remote",
     description:
-      "I developed GRIT for parameter-efficient fine-tuning and prototyped Triton kernels and CUDA scheduling for its optimization. I also worked on clinical named-entity recognition, rebuilding the evaluation pipeline and adding checks for malformed outputs and incorrect text spans.",
+      "I worked on GRIT, a curvature-aware variant of LoRA. One engineering challenge was running many small matrix operations efficiently on the GPU.",
+    bullets: [
+      "I prototyped Triton kernels for covariance estimation, matrix inversion and gradient preconditioning. I used CUDA streams and events to overlap matrix operations with training.",
+      "For a separate clinical NLP project, I rebuilt the evaluation pipeline to catch malformed outputs and incorrect text spans.",
+    ],
     links: [
+      gritPreprint,
       {
-        label: "Research",
+        label: "RAAPID article",
         href: "https://www.raapidinc.com/labs/grit-geometry-aware-peft-kfac-fisher-rank-adaptation/",
       },
       {
@@ -127,7 +132,7 @@ export const experiences = [
     id: "turboml",
     place: "TurboML (Puch AI)",
     description:
-      "With Arjit Jain as my mentor, I explored how a language model could correct a mistake in its reasoning while keeping the steps it got right.",
+      "With my mentor, Arjit Jain, I explored how a language model could correct a mistake in its reasoning while keeping the steps it got right.",
   },
   {
     period: "May–Jul 2026",

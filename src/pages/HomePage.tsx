@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { LinkRow } from "../components";
 import { contactEmail, updates } from "../content";
-import { articles, researchProjects } from "../research-content";
+import { articles, gritPreprint, researchProjects } from "../research-content";
 
 function HomePage() {
   return (
@@ -25,27 +25,28 @@ function HomePage() {
         </div>
 
         <p>
-          Hi! I’m a final-year dual-degree student at IIT Kharagpur. I work on
+          Hi! I’m a final-year dual-degree student at IIT Kharagpur working on
           reinforcement learning and language model post-training.
         </p>
         <p>
-          When a model gets the right answer, what has it actually learned? I’m interested
-          in how it learns to check its work and whether it can use what it learned on a new problem.
+          When a model gets the right answer, what has it actually learned? I’m especially
+          interested in how agents pick up reasoning skills from experience and combine them
+          to solve new problems.
         </p>
 
         <div id="research-focus" tabIndex={-1}>
-          <p>Here’s what I’ve been <Link to="/research/">working on</Link> lately.</p>
           <ul>
             <li>
-              For my <Link to="/research/#lavida">bachelor’s thesis</Link>, I studied how
-              rewards assign credit to different solutions to a maths problem. In{" "}
-              <Link to="/research/#halo">Halo</Link>, I trained a model to decide when to
-              check an answer, look it up, or abstain.
+              For my <Link to="/research/#lavida">bachelor’s thesis</Link>, I studied how rewards
+              assign credit to different solutions to the same maths problem. At{" "}
+              <Link to="/experience/#turboml">TurboML</Link>, I explored how a model could fix a
+              mistake without starting over. For <Link to="/research/#halo">Halo</Link>, I trained
+              a policy to decide when to check an answer, look it up, or abstain.
             </li>
             <li>
               As a <Link to="/research/#predictive-state">MARS fellow</Link> at the Cambridge AI
               Safety Hub, I work with Prof. Fernando Rosas on agent memory. Which beliefs can we
-              read from a model’s hidden states, and which ones guide its decisions when the goal changes?
+              read from a model’s hidden states, and which ones guide its decisions when its goal changes?
             </li>
             <li>
               For my <Link to="/research/#mtp">master’s thesis</Link> with Prof. Sri Krishna Kumar,
@@ -55,8 +56,10 @@ function HomePage() {
           </ul>
         </div>
         <p>
-          I enjoy the systems work too. At <Link to="/experience/#raapid">RAAPID</Link>, I wrote
-          GPU kernels for <Link to="/research/#grit">GRIT</Link>, our method for efficient fine-tuning.
+          At <Link to="/experience/#raapid">RAAPID</Link>, I helped develop{" "}
+          <Link to="/research/#grit">GRIT</Link>, a method that uses the curvature of the loss
+          to guide fine-tuning. I’m the first author of the <a href={gritPreprint.href}>preprint</a>{" "}
+          and wrote Triton kernels for the optimizer.
         </p>
         <p>
           I graduate in May 2027 and I’m looking for full-time roles in ML research and engineering.

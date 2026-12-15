@@ -21,6 +21,8 @@ export const articles = {
   },
 };
 
+export const gritPreprint = { label: "Preprint", href: "https://arxiv.org/abs/2601.00231" };
+
 export const btpLinks: LinkItem[] = [
   {
     label: "Paper",
@@ -165,26 +167,22 @@ export const researchProjects: ResearchProject[] = [
     status: "arXiv preprint · First author",
     organization: "RAAPID INC · Prof. Amitava Das",
     title: "GRIT: geometry-aware fine-tuning",
-    question: "How should a low-rank adapter use its limited capacity?",
+    question: "Which parts of a model need more room to adapt?",
     summary:
-      "In GRIT, we use curvature information to guide low-rank updates during fine-tuning. The method combines rank-space K-FAC preconditioning, Fisher-guided reprojection, and dynamic rank allocation.",
+      "With LoRA, we can fine-tune a language model by training small adapters while keeping the original weights fixed. In GRIT, we use the curvature of the loss to choose which directions to update and how much capacity each adapter needs.",
     findings: [
-      "The method adjusts how much effective rank is used by each LoRA module.",
-      "The preprint reports 66.19% on GSM8K with Llama-3.1-8B, compared with 63.38% for LoRA, using a 27.8% smaller effective active update footprint.",
+      "We used K-FAC to precondition gradients in each adapter’s low-dimensional space. During training, we periodically estimated the Fisher information to adjust the adapter’s directions and effective rank.",
+      "I evaluated GRIT on two Llama models across five tasks. On GSM8K, Llama-3.1-8B scored 66.19% with GRIT and 63.38% with LoRA. GRIT used 27.8% fewer effective update parameters.",
     ],
-    highlight: "I worked on using curvature to guide low-rank updates. On GSM8K, Llama-3.1-8B scored 66.19% with GRIT and 63.38% with LoRA.",
-    note: {
-      label: "What does the reduction measure?",
-      text: "This measures the effective active update size. The full tensors are still allocated during training, so it should not be read as an equivalent saving in GPU memory or inference time.",
-    },
+    highlight: "We let the rank of each LoRA adapter change during training so that some layers have more room to adapt than others.",
     image: "/images/research/grit-pipeline.png",
     imageWidth: 1127,
     imageHeight: 207,
     imageAlt:
       "GRIT pipeline from low-rank updates through K-FAC preconditioning and Fisher-guided reprojection",
-    caption: "Curvature-aware updates and Fisher-guided allocation of effective rank.",
+    caption: "Even when the effective rank drops, training still allocates the full tensors. Measuring GPU memory and training time requires a separate benchmark.",
     links: [
-      { label: "Preprint", href: "https://arxiv.org/abs/2601.00231" },
+      gritPreprint,
       {
         label: "RAAPID article",
         href: "https://www.raapidinc.com/labs/grit-geometry-aware-peft-kfac-fisher-rank-adaptation/",

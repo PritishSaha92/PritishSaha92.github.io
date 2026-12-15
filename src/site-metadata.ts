@@ -5,13 +5,13 @@ export const pages = [
     path: "/",
     title: "Pritish Saha — Machine learning & research",
     description:
-      "Pritish Saha, final-year dual-degree student at IIT Kharagpur. Research in reinforcement learning, reasoning, and memory. Graduating May 2027.",
+      "Pritish Saha, final-year student at IIT Kharagpur. I work on reinforcement learning, reasoning, agent memory and efficient fine-tuning. Graduating May 2027.",
   },
   {
     path: "/research/",
     title: "Research · Pritish Saha",
     description:
-      "How language models learn to check answers, how rewards assign credit, and how agents use memory and problem structure to make decisions.",
+      "Pritish Saha’s research on credit assignment, answer verification, agent memory, efficient fine-tuning and coordinated decisions in reinforcement learning.",
   },
   {
     path: "/blog/",

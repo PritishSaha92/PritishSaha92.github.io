@@ -8,9 +8,14 @@ function ResearchPage() {
     <div className="reading">
       <h1>Research</h1>
       <p>
-        I study how rewards shape a model’s reasoning, what agents remember, and how they use
-        what they know about a problem to coordinate decisions. I’m particularly interested in
-        how agents learn reasoning skills from experience and combine them to solve new problems.
+        I study how models learn from rewards. For instance, should a small arithmetic slip
+        get the same penalty as a completely wrong approach? In my bachelor’s thesis, I looked
+        at how penalties affect the training gradient. The question I’m left with is whether
+        distinguishing between mistakes helps a model solve new problems.
+      </p>
+      <p>
+        I’m also interested in what an agent needs to remember. If its goal changes or a
+        different model takes over, is the information it kept still useful?
       </p>
       <nav className="contents" aria-label="Research on this page">
         {researchProjects.map((work) => (
