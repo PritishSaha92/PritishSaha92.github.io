@@ -14,6 +14,7 @@ export default defineConfig(({ isPreview }) => ({
         ".env.*",
         "*.{crt,pem}",
         "**/.git/**",
+        "**/data/!(Pritish_CV).pdf",
         "**/Work/**",
         "**/MTP/**",
         "**/paper-source/**",

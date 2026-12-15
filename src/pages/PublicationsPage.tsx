@@ -1,46 +1,29 @@
-import { ArrowIcon, LinkRow, PageHeader } from "../components";
+import { LinkRow } from "../components";
 import { publications } from "../content";
 import "../detail-pages.css";
 
 function PublicationsPage() {
   return (
-    <>
-      <PageHeader eyebrow="Publications" title="Papers & manuscripts">
-        <p>Work on reward shaping, learned memory, and efficient adaptation.</p>
-      </PageHeader>
-
-      <section className="dp-publication-list" aria-label="Publication list">
-        {publications.map((publication) => (
-          <article className="dp-publication-entry" key={publication.title}>
-            <div className="dp-publication-year">{publication.year}</div>
-            <div>
-              <div className="dp-publication-labels">
-                <span className="dp-status">
-                  {publication.status}
-                </span>
-                <span>{publication.role}</span>
-              </div>
-              <h2>{publication.title}</h2>
-              <p className="dp-publication-venue">{publication.venue}</p>
-              <p className="dp-publication-description">{publication.description}</p>
-              <LinkRow links={publication.links} />
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <div className="dp-page-end">
-        <p>You can also find my papers on Google Scholar.</p>
-        <a
-          className="text-link"
-          href="https://scholar.google.com/citations?user=gmXhzpMAAAAJ&hl=en"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Google Scholar <ArrowIcon />
-        </a>
-      </div>
-    </>
+    <div className="reading">
+      <h1>Papers and manuscripts</h1>
+      <p><a href="https://scholar.google.com/citations?user=gmXhzpMAAAAJ&hl=en">Google Scholar</a></p>
+      {publications.map((paper) => (
+        <article className="entry" key={paper.title}>
+          <h2>{paper.title}</h2>
+          <div className="authors">
+            {paper.authors.map((author, index) => (
+              <span key={author}>
+                {index > 0 && ", "}
+                {author === "Pritish Saha" ? <strong>{author}</strong> : author}
+              </span>
+            ))}
+          </div>
+          <div className="meta">{paper.venue} · {paper.year}</div>
+          <p>{paper.description}</p>
+          <LinkRow links={paper.links} />
+        </article>
+      ))}
+    </div>
   );
 }
 

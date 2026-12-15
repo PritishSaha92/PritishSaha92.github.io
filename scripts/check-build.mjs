@@ -14,6 +14,7 @@ const separatelyHostedUrls = new Set([
 const pages = new Map([
   ["/", "Pritish Saha — Machine learning & research"],
   ["/research/", "Research · Pritish Saha"],
+  ["/blog/", "Blog · Pritish Saha"],
   ["/projects/", "Projects · Pritish Saha"],
   ["/experience/", "Experience · Pritish Saha"],
   ["/background/", "About · Pritish Saha"],
@@ -122,9 +123,19 @@ async function checkPage(path, expectedTitle, isNotFound = false) {
     check(!meta("robots").some(({ attributes }) => /\bnoindex\b/i.test(attributes.content)), `${path}: public page is marked noindex`);
   }
   if (path === "/") {
-    check([...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].some((match) =>
-      text(match[2]).includes("Explore my research") && /href=["'](?:\/?#research-focus)["']/.test(match[1])
-    ), "Home: Explore my research must be a working anchor without JavaScript");
+    for (const id of ["halo", "lavida", "predictive-state", "mtp"]) {
+      check(parse(main).tags.some(({ name, attributes }) =>
+        name === "a" && attributes.href === `/research/#${id}`
+      ), `Home: missing direct link to research section ${id}`);
+    }
+  }
+  if (path === "/blog/") {
+    const posts = parse(main).tags.filter(({ name, attributes }) =>
+      name === "a" && attributes.class === "blog-link"
+    );
+    const destinations = new Set(posts.map(({ attributes }) => attributes.href));
+    check(destinations.size >= 2 && destinations.size === posts.length,
+      "Blog: expected distinct links to the published articles");
   }
   await checkReferences(document, path);
 }
@@ -148,13 +159,13 @@ try {
 const publicFiles = new Set([
   "index.html", "404.html", "favicon.svg", "robots.txt", "sitemap.xml", ".nojekyll",
   ...[...pages.keys()].filter((path) => path !== "/").map((path) => `${path.slice(1)}index.html`),
-  "data/Pritish_CV.pdf", "data/BTP2_ppt.pdf",
+  "data/Pritish_CV.pdf",
   "images/favicon/favicon.ico", "images/favicon/apple-touch-icon.png",
   "images/favicon/android-chrome-192x192.png", "images/favicon/android-chrome-512x512.png",
   "images/research/pritish-saha-informal.jpg", "images/research/pritish-saha-formal.jpg",
   "images/research/axis-collector-ring.png", "images/research/mars-observation-regimes.png",
   "images/research/grit-pipeline.png", "images/research/moc-architecture.jpg",
-  "images/research/grpo-credit-assignment.png",
+  "images/research/grpo-credit-assignment.png", "images/research/halo-live-comparison.png",
 ]);
 async function inspectFiles(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -172,5 +183,5 @@ if (errors.length) {
   console.error(`Static build checks failed (${errors.length}):\n${errors.map((error) => `- ${error}`).join("\n")}`);
   process.exitCode = 1;
 } else {
-  console.log("Static build checks passed: 7 readable pages, metadata, local links, fragments, no-JS CTA, 404, sitemap and public assets.");
+  console.log(`Static build checks passed: ${pages.size} readable pages, metadata, local links, fragments, no-JS research links, blog, 404, sitemap and public assets.`);
 }

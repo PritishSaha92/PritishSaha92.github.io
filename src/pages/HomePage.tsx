@@ -1,257 +1,111 @@
-import type { MouseEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowIcon, TagList } from "../components";
-import { researchFocus, updates } from "../content";
-
-const selectedWork = [
-  {
-    number: "01",
-    category: "Bachelor’s thesis · Manuscript submitted",
-    title: "Reward shaping for mathematical reasoning",
-    name: "Credit assignment in GRPO",
-    description:
-      "I study what reward shaping changes after GRPO normalizes rewards, and why agreement with correctness alone does not explain which answers receive credit.",
-    result: "Submitted to MATH4AI at AAAI 2027.",
-    route: "/research/#lavida",
-    tags: ["RL for reasoning", "Credit assignment"],
-    image: undefined,
-    alt: undefined,
-  },
-  {
-    number: "02",
-    category: "MARS 4.0 · Ongoing research",
-    title: "What memory retains as an agent learns",
-    name: "Predictive memory for decisions",
-    description:
-      "Through MARS, I’m studying how RL changes predictive memory, and whether the information it retains remains useful for decisions and new goals.",
-    result: "Built representation probes and exact belief and control benchmarks.",
-    image: "/images/research/mars-observation-regimes.png",
-    alt: "Exact belief geometry under different observation regimes",
-    route: "/research/#predictive-state",
-    tags: ["Belief states", "Memory reuse"],
-  },
-  {
-    number: "03",
-    category: "Co-author · ICLR 2026 NFAM Workshop",
-    title: "Scaling learned memory in transformers",
-    name: "Mixture of Chapters",
-    description:
-      "We add a learned memory bank to transformers and divide it into chapters. A query accesses only a few chapters, allowing us to use a much larger bank.",
-    result: "262K learned memory tokens, accessed through sparse routing.",
-    image: "/images/research/moc-architecture.jpg",
-    alt: "Mixture of Chapters architecture with memory cross-attention",
-    route: "/research/#mixture-of-chapters",
-    tags: ["Learned memory", "Transformers"],
-  },
-  {
-    number: "04",
-    category: "First author · arXiv preprint",
-    title: "Geometry-aware fine-tuning",
-    name: "GRIT",
-    description:
-      "I developed GRIT to use curvature information when adapting language models. It guides low-rank updates and adjusts the effective rank of each adapter.",
-    result: "Rank-space K-FAC, Fisher-guided reprojection, and dynamic rank allocation.",
-    image: "/images/research/grit-pipeline.png",
-    alt: "GRIT pipeline with curvature-aware preconditioning and reprojection",
-    route: "/research/#grit",
-    tags: ["PEFT", "Optimization geometry"],
-  },
-];
-
-function exploreResearch(event: MouseEvent<HTMLAnchorElement>) {
-  event.preventDefault();
-  const section = document.getElementById("research-focus");
-  section?.scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-  });
-  section?.focus({ preventScroll: true });
-}
+import { LinkRow } from "../components";
+import { contactEmail, updates } from "../content";
+import { articles, researchProjects } from "../research-content";
 
 function HomePage() {
   return (
     <>
-      <section className="home-hero" aria-labelledby="profile-name">
-        <div className="hero-content">
-          <p className="eyebrow hero-eyebrow">
-            <span className="status-dot" /> Reinforcement learning · Memory · Reasoning
-          </p>
-          <h1 id="profile-name">
-            Hi, I’m <em>Pritish</em>
-          </h1>
-          <p className="hero-intro">
-            I study how models learn,
-            <br />
-            reason, and remember.
-          </p>
-          <p className="hero-bio">
-            I’m a final-year dual-degree student at IIT Kharagpur, working on reinforcement learning and
-            post-training. I’m interested in how learning signals, memory, and problem structure shape
-            the decisions models make.
-          </p>
-          <div className="hero-actions">
-            <a className="button" href="#research-focus" onClick={exploreResearch}>
-              Explore my research <ArrowIcon direction="down" />
-            </a>
-            <Link className="text-link" to="/cv/">
-              View my CV <ArrowIcon />
+      <section className="intro" aria-labelledby="name">
+        <img
+          className="portrait"
+          src="/images/research/pritish-saha-formal.jpg"
+          alt="Pritish Saha"
+          width="1299"
+          height="1514"
+        />
+        <h1 id="name">Pritish Saha</h1>
+        <div className="profile-links">
+          <a href={`mailto:${contactEmail}`}>Email</a>
+          <a href="https://scholar.google.com/citations?user=gmXhzpMAAAAJ&hl=en">Scholar</a>
+          <a href="https://github.com/PritishSaha92">GitHub</a>
+          <a href="https://www.linkedin.com/in/pritish-saha-436a1922a/">LinkedIn</a>
+          <a href="https://huggingface.co/Pritish92">Hugging Face</a>
+          <Link to="/cv/">CV</Link>
+        </div>
+
+        <p>
+          Hi! I’m a final-year dual-degree student at IIT Kharagpur. I work on
+          reinforcement learning and language model post-training.
+        </p>
+        <p>
+          When a model gets the right answer, what has it actually learned? I’m interested
+          in how it learns to check its work and whether it can use what it learned on a new problem.
+        </p>
+
+        <div id="research-focus" tabIndex={-1}>
+          <p>Here’s what I’ve been <Link to="/research/">working on</Link> lately.</p>
+          <ul>
+            <li>
+              For my <Link to="/research/#lavida">bachelor’s thesis</Link>, I studied how
+              rewards assign credit to different solutions to a maths problem. In{" "}
+              <Link to="/research/#halo">Halo</Link>, I trained a model to decide when to
+              check an answer, look it up, or abstain.
+            </li>
+            <li>
+              As a <Link to="/research/#predictive-state">MARS fellow</Link> at the Cambridge AI
+              Safety Hub, I work with Prof. Fernando Rosas on agent memory. Which beliefs can we
+              read from a model’s hidden states, and which ones guide its decisions when the goal changes?
+            </li>
+            <li>
+              For my <Link to="/research/#mtp">master’s thesis</Link> with Prof. Sri Krishna Kumar,
+              I study how agents coordinate decisions with limited data and uncertain estimates.
+              If a crew is already on site for one repair, what else should they fix while they’re there?
+            </li>
+          </ul>
+        </div>
+        <p>
+          I enjoy the systems work too. At <Link to="/experience/#raapid">RAAPID</Link>, I wrote
+          GPU kernels for <Link to="/research/#grit">GRIT</Link>, our method for efficient fine-tuning.
+        </p>
+        <p>
+          I graduate in May 2027 and I’m looking for full-time roles in ML research and engineering.
+          You can reach me at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+      </section>
+
+      <section className="home-section" aria-labelledby="posts">
+        <h2 id="posts"><Link to="/blog/">Recent posts</Link></h2>
+        {Object.values(articles).map((post) => (
+          <div className="dated" key={post.href}>
+            <time dateTime={post.dateTime}>{post.date}</time>
+            <a href={post.href}>{post.title}</a>
+          </div>
+        ))}
+      </section>
+
+      <section id="selected-work" className="home-section" aria-labelledby="work-heading" tabIndex={-1}>
+        <h2 id="work-heading"><Link to="/research/">Selected research</Link></h2>
+        {researchProjects.map((work) => (
+          <article className="work" key={work.id}>
+            <Link className="thumbnail" to={`/research/#${work.id}`} tabIndex={-1} aria-hidden="true">
+              <img src={work.image} alt="" loading="lazy" width={work.imageWidth} height={work.imageHeight} />
             </Link>
-          </div>
-          <p className="hero-availability">
-            <span className="status-dot" /> Graduating May 2027 · Open to full-time roles
-          </p>
-        </div>
-        <figure className="hero-portrait">
-          <div className="portrait-frame">
-            <img
-              src="/images/research/pritish-saha-formal.jpg"
-              alt="Pritish Saha in a dark blazer, outdoors"
-              width="1299"
-              height="1514"
-            />
-          </div>
-          <figcaption>
-            <span>IIT Kharagpur · Class of 2027</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <div className="affiliations" aria-label="Research and internship experience">
-        <span className="affiliation-label">Research & industry experience</span>
-        <div className="affiliation-names">
-          <span>IIT Kharagpur</span>
-          <span>RAAPID INC</span>
-          <span>Axis Bank</span>
-          <span className="cambridge-name">Cambridge AI Safety Hub</span>
-        </div>
-      </div>
-
-      <section
-        id="research-focus"
-        className="home-section research-focus"
-        aria-labelledby="focus-heading"
-        tabIndex={-1}
-      >
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">The questions I keep coming back to</p>
-            <h2 id="focus-heading">Research focus</h2>
-          </div>
-        </div>
-        <div className="focus-grid">
-          {researchFocus.map((focus, index) => (
-            <article className="focus-item" key={focus.title}>
-              <span className="focus-number" aria-hidden="true">
-                0{index + 1}
-              </span>
-              <h3>{focus.title}</h3>
-              <p className="focus-question">{focus.question}</p>
-              <p className="focus-description">{focus.description}</p>
-              <TagList tags={focus.tags} compact />
-              <div className="focus-links">
-                {focus.links.map((link) => (
-                  <Link className="text-link" to={link.to} key={link.to}>
-                    {link.label}
-                    <ArrowIcon direction="right" />
-                  </Link>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
-        id="selected-work"
-        className="home-section selected-work"
-        aria-labelledby="work-heading"
-        tabIndex={-1}
-      >
-        <div className="section-heading">
-          <div>
-            <h2 id="work-heading">Selected research</h2>
-          </div>
-          <Link className="text-link" to="/research/">
-            Research in detail <ArrowIcon direction="right" />
-          </Link>
-        </div>
-        <div className="work-list">
-          {selectedWork.map((work) => (
-            <article className="work-item" key={work.number}>
-              <span className="work-number" aria-hidden="true">
-                {work.number}
-              </span>
-              <div className="work-copy">
-                <p className="work-category">{work.category}</p>
-                <h3>
-                  <Link to={work.route}>
-                    {work.title}
-                    <ArrowIcon />
-                  </Link>
-                </h3>
-                <p className="work-name">{work.name}</p>
-                <p className="work-description">{work.description}</p>
-                <p className="work-result">{work.result}</p>
-                <TagList tags={work.tags} compact />
-              </div>
-              <Link
-                to={work.route}
-                className={`work-visual work-visual-${work.number}`}
-                aria-label={`Read about ${work.name}`}
-                tabIndex={-1}
-              >
-                {work.image ? (
-                  <img src={work.image} alt={work.alt} loading="lazy" width="560" height="320" />
-                ) : (
-                  <div
-                    className="credit-diagram"
-                    aria-label="Reward shaping audit: from rewards through normalized advantages to training gradients"
-                  >
-                    <span>Rewards</span>
-                    <span className="credit-arrow" aria-hidden="true">
-                      ↓
-                    </span>
-                    <span>Normalized advantages</span>
-                    <span className="credit-arrow" aria-hidden="true">
-                      ↓
-                    </span>
-                    <span>Training gradients</span>
-                  </div>
-                )}
-                <span className="work-visual-caption">
-                  {work.name}
-                  <ArrowIcon />
-                </span>
-              </Link>
-            </article>
-          ))}
-        </div>
-        <div className="work-more">
-          <p>I’ve also worked on transaction graphs, remote sensing, and analytics tools.</p>
-          <Link className="text-link" to="/projects/">
-            Explore my projects <ArrowIcon direction="right" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="home-section notes-section" aria-labelledby="notes-heading">
-        <div className="section-heading">
-          <div>
-            <h2 id="notes-heading">Recent updates</h2>
-          </div>
-          <Link className="text-link" to="/experience/">
-            My experience <ArrowIcon direction="right" />
-          </Link>
-        </div>
-        <div className="updates-list">
-          {updates.slice(0, 4).map((update) => (
-            <div className="update-item" key={update.text}>
-              <time dateTime={update.dateTime}>{update.date}</time>
-              <p>{update.text}</p>
+            <div>
+              <h3><Link to={`/research/#${work.id}`}>{work.title}</Link></h3>
+              <div className="meta">{work.status}</div>
+              <p>{work.highlight}</p>
+              <LinkRow links={work.links.length ? work.links : [{ label: "Research notes", href: `/research/#${work.id}` }]} />
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
+        <p className="related">
+          <Link to="/publications/">Papers and manuscripts</Link>
+          <Link to="/projects/">Other projects</Link>
+        </p>
+      </section>
+
+      <section className="home-section" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">News</h2>
+        {updates.map((update) => (
+          <div className="dated" key={update.dateTime}>
+            <time dateTime={update.dateTime}>{update.date}</time>
+            <p>{update.text}{update.href && <> <a href={update.href}>Read the post</a></>}</p>
+          </div>
+        ))}
       </section>
     </>
   );
 }
+
 export default HomePage;

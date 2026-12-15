@@ -11,7 +11,13 @@ export const pages = [
     path: "/research/",
     title: "Research · Pritish Saha",
     description:
-      "Research on reward shaping and credit assignment, predictive memory, structured reinforcement learning, and efficient model adaptation.",
+      "How language models learn to check answers, how rewards assign credit, and how agents use memory and problem structure to make decisions.",
+  },
+  {
+    path: "/blog/",
+    title: "Blog · Pritish Saha",
+    description:
+      "Illustrated articles by Pritish Saha on teaching language models when to verify answers and studying credit assignment in GRPO.",
   },
   {
     path: "/projects/",
@@ -23,7 +29,7 @@ export const pages = [
     path: "/experience/",
     title: "Experience · Pritish Saha",
     description:
-      "Pritish Saha’s research and industry experience at IIT Kharagpur, Cambridge AI Safety Hub, RAAPID INC, and Axis Bank.",
+      "Pritish Saha’s research and industry experience at IIT Kharagpur, Cambridge AI Safety Hub, RAAPID, TurboML, and Axis Bank.",
   },
   {
     path: "/background/",
@@ -35,7 +41,7 @@ export const pages = [
     path: "/publications/",
     title: "Publications · Pritish Saha",
     description:
-      "Papers and manuscripts by Pritish Saha on reward shaping in GRPO, Mixture of Chapters, and GRIT, with submission status and source links.",
+      "Papers and manuscripts by Pritish Saha on reward shaping in GRPO, Mixture of Chapters, and GRIT, with links to papers, code and articles.",
   },
   {
     path: "/cv/",

@@ -1,7 +1,6 @@
-data/LoR Pawan Goyal.pdf
-data/LOR Amitava Das.pdf
-/data/Pritish_Saha_Research_Statement.pdf
-/data/Pritish_Saha_Statement_of_Purpose.pdf
+# Only the public CV belongs in the site's tracked PDF files.
+/data/*.pdf
+!/data/Pritish_CV.pdf
 images/Formal_Pic.jpg
 images/InFormal_Pic_3.jpg
 images/research/_grit_candidates/

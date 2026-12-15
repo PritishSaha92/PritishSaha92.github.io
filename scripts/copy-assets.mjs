@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 
 const publicAssets = [
   "data/Pritish_CV.pdf",
-  "data/BTP2_ppt.pdf",
+  "images/research/halo-live-comparison.png",
   "images/favicon/favicon.ico",
   "images/favicon/apple-touch-icon.png",
   "images/favicon/android-chrome-192x192.png",

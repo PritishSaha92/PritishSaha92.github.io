@@ -1,9 +1,9 @@
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { ArrowIcon } from "./components";
 import { contactEmail } from "./content";
 import { updatePageMetadata } from "./site-metadata";
 import BackgroundPage from "./pages/BackgroundPage";
+import BlogPage from "./pages/BlogPage";
 import CvPage from "./pages/CvPage";
 import ExperiencePage from "./pages/ExperiencePage";
 import HomePage from "./pages/HomePage";
@@ -13,6 +13,8 @@ import ResearchPage from "./pages/ResearchPage";
 
 const navigation = [
   { to: "/research/", label: "Research" },
+  { to: "/blog/", label: "Blog" },
+  { to: "/publications/", label: "Publications" },
   { to: "/projects/", label: "Projects" },
   { to: "/experience/", label: "Experience" },
   { to: "/background/", label: "About" },
@@ -86,7 +88,7 @@ function App({ copyrightYear }: { copyrightYear: number }) {
       <header className="site-navbar" ref={headerRef}>
         <div className="container nav-inner">
           <NavLink className="site-brand" to="/" end caseSensitive aria-label="Pritish Saha home">
-            Pritish Saha
+            {location.pathname === "/" ? "Home" : "Pritish Saha"}
           </NavLink>
           <button
             ref={menuRef}
@@ -117,7 +119,7 @@ function App({ copyrightYear }: { copyrightYear: number }) {
               </NavLink>
             ))}
             <NavLink className="nav-cv" to="/cv/" end caseSensitive onClick={() => setMenuOpen(false)}>
-              View CV <ArrowIcon />
+              CV
             </NavLink>
           </nav>
         </div>
@@ -127,6 +129,7 @@ function App({ copyrightYear }: { copyrightYear: number }) {
           <Routes>
             <Route caseSensitive path="/" element={<HomePage />} />
             <Route caseSensitive path="/research" element={<ResearchPage />} />
+            <Route caseSensitive path="/blog" element={<BlogPage />} />
             <Route caseSensitive path="/publications" element={<PublicationsPage />} />
             <Route caseSensitive path="/experience" element={<ExperiencePage />} />
             <Route caseSensitive path="/projects" element={<ProjectsPage />} />
@@ -136,12 +139,13 @@ function App({ copyrightYear }: { copyrightYear: number }) {
               path="*"
               element={
                 <div className="not-found">
-                  <p className="eyebrow">404 · A little off track</p>
-                  <h1>This page isn’t here.</h1>
-                  <p>You can find my work, experience, and contact details on the homepage.</p>
-                  <Link className="button" to="/">
-                    Back to home <ArrowIcon direction="right" />
-                  </Link>
+                  <h1>Page not found</h1>
+                  <p>
+                    You may have followed an old link. Try my <Link to="/research/">research</Link>,{" "}
+                    <Link to="/blog/">blog</Link> or <Link to="/publications/">list of papers</Link>.
+                    You can also email me at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+                  </p>
+                  <p><Link to="/">Back to home</Link></p>
                 </div>
               }
             />
@@ -150,52 +154,9 @@ function App({ copyrightYear }: { copyrightYear: number }) {
       </main>
       <footer className="site-footer">
         <div className="container">
-          <div className="contact-section">
-            <div>
-              <p className="eyebrow">Contact</p>
-              <h2>Get in touch</h2>
-              <p>
-                I’m looking for full-time roles in machine learning research and engineering
-                <br className="desktop-break" /> after I graduate in May 2027.
-              </p>
-              <a className="contact-email" href={`mailto:${contactEmail}`}>
-                {contactEmail} <ArrowIcon />
-              </a>
-            </div>
-            <div className="footer-socials">
-              <a href="https://www.linkedin.com/in/pritish-saha-436a1922a/" target="_blank" rel="noreferrer">
-                LinkedIn <ArrowIcon />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <a href="https://github.com/PritishSaha92" target="_blank" rel="noreferrer">
-                GitHub <ArrowIcon />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <a
-                href="https://scholar.google.com/citations?user=gmXhzpMAAAAJ&hl=en"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Google Scholar <ArrowIcon />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <Link to="/publications/">
-                Publications <ArrowIcon direction="right" />
-              </Link>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <span>© {copyrightYear} Pritish Saha</span>
-            <span>Kharagpur, India</span>
-            <a
-              href="https://github.com/PritishSaha92/PritishSaha92.github.io"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View source <ArrowIcon />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
+          <span>© {copyrightYear} Pritish Saha</span>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <a href="https://github.com/PritishSaha92/PritishSaha92.github.io">Site source</a>
         </div>
       </footer>
     </div>

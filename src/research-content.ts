@@ -1,13 +1,33 @@
 import type { LinkItem } from "./content";
 
+export const articles = {
+  halo: {
+    title: "When should a language model trust its own answer?",
+    href: "https://huggingface.co/spaces/Pritish92/halo-when-to-verify",
+    date: "December 2026",
+    dateTime: "2026-12",
+    description:
+      "I trained a model to decide when to double-check its work. What I didn’t expect was that a pair of parentheses could change whether it answered at all.",
+    image: "/images/research/halo-live-comparison.png",
+  },
+  grpo: {
+    title: "Predictive Is Not Actionable",
+    href: "https://pritishsaha92.github.io/predictive-is-not-actionable/",
+    date: "November 2026",
+    dateTime: "2026-11",
+    description:
+      "If two solutions to a maths problem are both wrong, does it matter which one gets the larger penalty? I shuffled the penalties to see what changed inside GRPO.",
+    image: "/images/research/grpo-credit-assignment.png",
+  },
+};
+
 export const btpLinks: LinkItem[] = [
   {
     label: "Paper",
     href: "https://pritishsaha92.github.io/predictive-is-not-actionable/assets/paper/grpo-reward-shaping.pdf",
   },
   { label: "Code", href: "https://github.com/PritishSaha92/grpo-reward-shaping" },
-  { label: "Illustrated article", href: "https://pritishsaha92.github.io/predictive-is-not-actionable/" },
-  { label: "OpenReview", href: "https://openreview.net/forum?id=9MBGtZ4dvo" },
+  { label: "Illustrated article", href: articles.grpo.href },
 ];
 
 export type ResearchProject = {
@@ -18,8 +38,8 @@ export type ResearchProject = {
   title: string;
   question: string;
   summary: string;
-  bullets: string[];
-  tags: string[];
+  findings: string[];
+  highlight: string;
   note?: { label: string; text: string };
   image?: string;
   imageAlt?: string;
@@ -29,70 +49,68 @@ export type ResearchProject = {
   links: LinkItem[];
 };
 
-export const researchFocus = [
-  {
-    title: "State, memory, and model internals",
-    question: "What is worth remembering?",
-    description:
-      "I’m interested in how reinforcement learning changes an agent’s memory, how that memory guides decisions, and whether it stays useful when goals change.",
-    tags: ["belief states", "representation analysis", "agent memory"],
-    links: [
-      { label: "MARS", to: "/research/#predictive-state" },
-      { label: "Mixture of Chapters", to: "/research/#mixture-of-chapters" },
-    ],
-  },
-  {
-    title: "Reinforcement learning for reasoning",
-    question: "What makes a signal useful for reasoning?",
-    description:
-      "I study how learning signals assign credit to a model’s reasoning, and what evidence shows that they help it learn. I’m also interested in how agents learn reasoning skills from experience and combine them to solve new problems.",
-    tags: ["RL", "reasoning", "credit assignment"],
-    links: [{ label: "Bachelor’s thesis", to: "/research/#lavida" }],
-  },
-  {
-    title: "Structure and coordination in RL",
-    question: "How can problem structure help an agent learn?",
-    description:
-      "I’m interested in how RL agents use problem structure to coordinate decisions with limited data, and how uncertainty in their estimates should affect their choices.",
-    tags: ["structured RL", "coordinated control", "sequential decisions"],
-    links: [{ label: "Current master’s thesis", to: "/research/#mtp" }],
-  },
-];
-
 export const currentResearch = {
   id: "mtp",
-  title: "Master’s thesis",
-  status: "Ongoing research · IIT Kharagpur",
+  title: "Coordinating maintenance decisions",
+  status: "Master’s thesis · IIT Kharagpur",
   description:
-    "For my master’s thesis, I’m studying how problem structure can help RL agents coordinate decisions over time, using maintenance planning as a test case.",
+    "Combining several repairs in one visit can save money. Waiting for the next visit can also make a fault more expensive to fix. I study how an RL agent can use what we know about these shared costs to decide when to act, especially when its estimates are uncertain.",
 };
 
 export const researchProjects: ResearchProject[] = [
   {
+    id: "halo",
+    shortTitle: "Halo",
+    status: "White Circle Halo Competition · December 2026",
+    organization: "Independent research · gpt-oss track",
+    title: "Learning when to verify an answer",
+    question: "When is it worth checking an answer?",
+    summary:
+      "If a model makes an arithmetic mistake, I’d like it to try the calculation again. If it gets a town’s name wrong, I’d rather it look it up. I kept gpt-oss-20b frozen and trained a small LoRA adapter to choose whether to keep the answer, check it, search Wikipedia, or abstain.",
+    findings: [
+      "I modified Halo’s offline GRPO trainer to subtract the mean reward in each group. I compared it with supervised fine-tuning on the same 11,111 examples across three training seeds.",
+      "On 1,500 held-out questions, the selected GRPO checkpoint gave 12.6 more correct answers per 100 attempts than prompting under the original grader. It generated 20% fewer tokens.",
+      "On 100 development questions, putting the same answer in parentheses raised the GRPO policy’s abstention rate by 53 percentage points. Stated confidence stayed at 99%.",
+    ],
+    note: {
+      label: "How much did the grader matter?",
+      text: "In a separate comparison, I gave credit for plausible answers the grader had rejected. GRPO’s lead over supervised fine-tuning was no longer clear. Those grading decisions still need an independent check.",
+    },
+    highlight: "A pair of parentheses made the policy much more likely to withhold the same answer, even when its stated confidence stayed at 99%.",
+    image: articles.halo.image,
+    imageWidth: 1920,
+    imageHeight: 960,
+    imageAlt: "Utility rose in all three question categories. Correct answers per 100 attempts rose from 26.7 to 39.3 under the original grader.",
+    caption: "Each policy had 4,500 attempts across 1,500 questions. The score rewards correct answers and accounts for mistakes, tokens and searches.",
+    links: [
+      { label: "Write-up", href: articles.halo.href },
+      { label: "Code", href: "https://github.com/PritishSaha92/halo/tree/submission/competition" },
+      { label: "Model", href: "https://huggingface.co/Pritish92/halo-gpt-oss-20b-verification" },
+      { label: "Training data", href: "https://huggingface.co/datasets/Pritish92/halo-verification-training-linked" },
+    ],
+  },
+  {
     id: "lavida",
     shortTitle: "Reward shaping in GRPO",
-    status: "Bachelor’s thesis · Manuscript submitted",
+    status: "Bachelor’s thesis · Manuscript",
     organization: "Complex Networks Research Group · IIT Kharagpur · Prof. Pawan Goyal",
     title: "Reward shaping and credit assignment",
-    question: "What does a reward signal change about how a model learns?",
+    question: "If two solutions are wrong, does it matter which one gets the larger penalty?",
     summary:
-      "My bachelor’s thesis led to a study of what reward shaping adds after GRPO normalizes rewards. I examine how rewards assign credit to mathematical answers, and why agreement with correctness alone does not tell us how a signal changes learning.",
-    bullets: [
-      "I trained Qwen2.5-Math-7B with GRPO and LoRA, then audited reward shaping on 4,000 MATH-500 completions.",
-      "I derived a random-assignment reference for reward-shaping gradients. In a fixed-checkpoint replay, shuffling penalties among wrong answers preserved alignment with correctness while changing the gradients. This measures credit assignment, not an improvement in reasoning performance.",
+      "For my bachelor’s thesis, I studied how rewards assign credit to mathematical solutions after GRPO normalizes the rewards for each problem.",
+    findings: [
+      "I extended TRL’s GRPO trainer to fine-tune Qwen2.5-Math-7B with LoRA and audited 4,000 MATH-500 completions.",
+      "I derived an exact baseline for the expected squared norm of the residual gradient when penalties are assigned at random. At a fixed checkpoint, I replayed the 185 groups that contained both correct and incorrect answers.",
+      "Shuffling penalties among wrong answers to the same problem preserved alignment with correctness. Across 32 shuffles, the median change in the full gradient was 24.8% of its original norm.",
     ],
-    tags: ["reinforcement learning", "mathematical reasoning", "credit assignment"],
-    image: "/images/research/grpo-credit-assignment.png",
+    highlight: "In a replay at one checkpoint, shuffling penalties among wrong answers changed the gradient by a median of 24.8% of its original norm.",
+    image: articles.grpo.image,
     imageWidth: 1485,
     imageHeight: 648,
     imageAlt:
       "Two-panel gradient audit: penalty shuffles change residual-gradient direction; learned and length-based penalties are compared with their own exact random-assignment references.",
     caption:
-      "Fixed-checkpoint replay across 185 mixed groups. Gray points shuffle penalties among incorrect answers, preserving alignment with correctness while changing gradients. The right panel compares each rule’s squared residual-gradient norm with its own random-assignment expectation. These measurements do not establish better reasoning performance.",
-    note: {
-      label: "Current status",
-      text: "Submitted to the MATH4AI workshop at AAAI 2027.",
-    },
+      "The grey points show shuffled penalties. The replay shows how credit assignment changes. Whether that helps the model solve new problems remains open.",
     links: btpLinks,
   },
   {
@@ -101,25 +119,20 @@ export const researchProjects: ResearchProject[] = [
     status: "MARS 4.0 · Ongoing research",
     organization: "Cambridge AI Safety Hub · Prof. Fernando Rosas",
     title: "Predictive memory for decisions",
-    question: "What happens to an agent’s memory when its rewards change?",
+    question: "Can an agent reuse what it remembers when its goal changes?",
     summary:
-      "Through MARS, I’m studying how reinforcement learning adapts predictive memory for decisions, and whether that memory retains information useful for other goals. I use environments with exact belief and control benchmarks to distinguish what a model represents from what it uses.",
-    bullets: [
-      "In earlier sequence-prediction experiments, probes recovered Bayesian hidden-state probabilities from four-layer transformers given input and output streams (R² = 0.985–0.997). Being able to read these beliefs does not establish that a model uses them for decisions.",
-      "I built exact Bayesian filters and optimal-policy benchmarks for a task where an agent can pay for another observation or stop and decide.",
+      "When an agent can only see part of its environment, it has to rely on memory. In MARS, I study how training it to earn a reward changes what it remembers.",
+    findings: [
+      "In early experiments, I could recover Bayesian beliefs from a transformer’s hidden states. That left me wondering which of those beliefs actually guide its decisions.",
+      "I built benchmarks where I can calculate what an agent should believe and how it should act, including when it’s worth paying for another observation.",
     ],
-    tags: ["predictive state", "representation analysis", "memory"],
+    highlight: "I’m studying how learning from rewards changes what an agent remembers and how it uses that memory when its goal changes.",
     image: "/images/research/mars-observation-regimes.png",
     imageWidth: 2501,
     imageHeight: 843,
     imageAlt: "Analytical belief manifolds under three observation regimes",
     caption: "Bayesian belief geometry under different observation conditions.",
-    links: [
-      {
-        label: "Early MARS presentation",
-        href: "https://drive.google.com/file/d/1e1NrSwDkh5JacG8v2lmQSzG7bedZAJMd/view?usp=sharing",
-      },
-    ],
+    links: [],
   },
   {
     id: "mixture-of-chapters",
@@ -130,11 +143,11 @@ export const researchProjects: ResearchProject[] = [
     question: "How can we use a large memory bank without reading every entry?",
     summary:
       "We add a memory bank that is learned during training and queried by transformer layers through cross-attention. The bank is divided into chapters, so each query only needs to access a small part of it.",
-    bullets: [
+    findings: [
       "The architecture scales to 262,208 learned memory tokens across 4,097 chapters, with sparse top-k routing.",
-      "We compare with standard transformers using roughly matched estimates of training compute, and test knowledge retention after instruction fine-tuning.",
+      "After instruction tuning, ARC-C accuracy fell by 2.68 percentage points for our model, compared with 6.69 for a dense transformer trained with similar estimated compute.",
     ],
-    tags: ["learned memory", "transformers", "sparse routing"],
+    highlight: "We split a learned memory bank into chapters so a transformer can read just the chapters most relevant to each query.",
     image: "/images/research/moc-architecture.jpg",
     imageWidth: 800,
     imageHeight: 561,
@@ -155,13 +168,13 @@ export const researchProjects: ResearchProject[] = [
     question: "How should a low-rank adapter use its limited capacity?",
     summary:
       "In GRIT, we use curvature information to guide low-rank updates during fine-tuning. The method combines rank-space K-FAC preconditioning, Fisher-guided reprojection, and dynamic rank allocation.",
-    bullets: [
+    findings: [
       "The method adjusts how much effective rank is used by each LoRA module.",
       "The preprint reports 66.19% on GSM8K with Llama-3.1-8B, compared with 63.38% for LoRA, using a 27.8% smaller effective active update footprint.",
     ],
-    tags: ["PEFT", "optimization geometry", "efficient adaptation"],
+    highlight: "I worked on using curvature to guide low-rank updates. On GSM8K, Llama-3.1-8B scored 66.19% with GRIT and 63.38% with LoRA.",
     note: {
-      label: "About the reported reduction",
+      label: "What does the reduction measure?",
       text: "This measures the effective active update size. The full tensors are still allocated during training, so it should not be read as an equivalent saving in GPU memory or inference time.",
     },
     image: "/images/research/grit-pipeline.png",
