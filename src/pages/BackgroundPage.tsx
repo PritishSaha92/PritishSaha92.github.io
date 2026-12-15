@@ -16,10 +16,10 @@ function BackgroundPage() {
         to find out.
       </p>
       <p>
-        For example, in <Link to="/research/#halo">Halo</Link> I took the same answer at the same
-        stated confidence and put it in parentheses. The model became much more likely to withhold
-        it. That made me wonder how much of its judgement would survive a change in the way answers
-        were graded.
+        In <Link to="/research/#halo">Halo</Link>, I fixed the stated confidence at 99% and
+        tried putting the same answer in parentheses. I was surprised by how much more often
+        the model chose to withhold it. That made me curious about how the grading rules
+        might have shaped its decisions.
       </p>
       <h2>What I’m learning</h2>
       <p id="systems" tabIndex={-1}>
