@@ -1,4 +1,5 @@
 import { articles, btpLinks, gritPreprint } from "./research-content";
+import { mentors } from "./mentors";
 
 export type LinkItem = {
   label: string;
@@ -84,21 +85,25 @@ export const experiences = [
   {
     period: "Aug 2026–Present",
     title: "Master’s Thesis",
-    place: "Industrial and Systems Engineering, IIT Kharagpur · Prof. Sri Krishna Kumar",
+    place: "Industrial and Systems Engineering, IIT Kharagpur",
+    supervisor: mentors.kumar,
     description:
       "I study how to schedule repairs when several components can share a maintenance visit. I built an RL controller and compare its decisions with those of other learned policies and maintenance rules.",
   },
   {
     period: "Dec 2025–Present",
     title: "MARS 4.0 Fellow",
-    place: "Cambridge AI Safety Hub · Prof. Fernando Rosas · Hybrid",
+    place: "Cambridge AI Safety Hub",
+    supervisor: mentors.rosas,
+    mode: "Hybrid",
     description:
       "I study how learning from rewards changes what an agent remembers. I use tasks where I can work out the best decision exactly and compare it with what the agent does.",
   },
   {
     period: "Jul 2025–May 2026",
     title: "Bachelor’s Thesis",
-    place: "Complex Networks Research Group (CNeRG), IIT Kharagpur · Prof. Pawan Goyal",
+    place: "Complex Networks Research Group (CNeRG), IIT Kharagpur",
+    supervisor: mentors.goyal,
     description:
       "I extended TRL’s GRPO trainer to study how a maths model learns from wrong answers. I then replayed training examples to measure how assigning different penalties changed the gradient.",
     links: btpLinks,
@@ -107,7 +112,9 @@ export const experiences = [
     period: "Mar 2025–Jul 2026",
     title: "Research Intern",
     id: "raapid",
-    place: "RAAPID INC · Prof. Amitava Das · Remote",
+    place: "RAAPID INC",
+    supervisor: mentors.das,
+    mode: "Remote",
     description:
       "I worked on GRIT, a curvature-aware variant of LoRA. One engineering challenge was running many small matrix operations efficiently on the GPU.",
     bullets: [
@@ -131,8 +138,9 @@ export const experiences = [
     title: "AI Engineering Intern",
     id: "turboml",
     place: "TurboML (Puch AI)",
+    mentor: mentors.jain,
     description:
-      "With my mentor, Arjit Jain, I explored how a language model could correct a mistake in its reasoning while keeping the steps it got right.",
+      "I explored how a language model could correct a mistake in its reasoning while keeping the steps it got right.",
   },
   {
     period: "May–Jul 2026",

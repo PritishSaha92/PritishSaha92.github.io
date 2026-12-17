@@ -1,4 +1,5 @@
 import type { LinkItem } from "./content";
+import { mentors } from "./mentors";
 
 export const articles = {
   halo: {
@@ -37,6 +38,7 @@ export type ResearchProject = {
   shortTitle: string;
   status: string;
   organization: string;
+  supervisor?: LinkItem;
   title: string;
   question: string;
   summary: string;
@@ -55,6 +57,7 @@ export const currentResearch = {
   id: "mtp",
   title: "Coordinating maintenance decisions",
   status: "Master’s thesis · IIT Kharagpur",
+  supervisor: mentors.kumar,
   description:
     "Combining several repairs in one visit can save money. Waiting for the next visit can also make a fault more expensive to fix. I study how an RL agent can use what we know about these shared costs to decide when to act, especially when its estimates are uncertain.",
 };
@@ -95,7 +98,8 @@ export const researchProjects: ResearchProject[] = [
     id: "lavida",
     shortTitle: "Reward shaping in GRPO",
     status: "Bachelor’s thesis · Manuscript",
-    organization: "Complex Networks Research Group · IIT Kharagpur · Prof. Pawan Goyal",
+    organization: "Complex Networks Research Group · IIT Kharagpur",
+    supervisor: mentors.goyal,
     title: "Reward shaping and credit assignment",
     question: "If two solutions are wrong, does it matter which one gets the larger penalty?",
     summary:
@@ -119,7 +123,8 @@ export const researchProjects: ResearchProject[] = [
     id: "predictive-state",
     shortTitle: "MARS",
     status: "MARS 4.0 · Ongoing research",
-    organization: "Cambridge AI Safety Hub · Prof. Fernando Rosas",
+    organization: "Cambridge AI Safety Hub",
+    supervisor: mentors.rosas,
     title: "Predictive memory for decisions",
     question: "Can an agent reuse what it remembers when its goal changes?",
     summary:
@@ -165,7 +170,8 @@ export const researchProjects: ResearchProject[] = [
     id: "grit",
     shortTitle: "GRIT",
     status: "arXiv preprint · First author",
-    organization: "RAAPID INC · Prof. Amitava Das",
+    organization: "RAAPID INC",
+    supervisor: mentors.das,
     title: "GRIT: geometry-aware fine-tuning",
     question: "Which parts of a model need more room to adapt?",
     summary:

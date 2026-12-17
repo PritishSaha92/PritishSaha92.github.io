@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LinkRow } from "../components";
+import { LinkRow, MentorLink } from "../components";
 import { currentResearch, researchProjects } from "../research-content";
 import "../detail-pages.css";
 
@@ -27,7 +27,10 @@ function ResearchPage() {
       {researchProjects.map((project) => (
         <article className="research-entry" id={project.id} key={project.id} tabIndex={-1}>
           <h2>{project.title}</h2>
-          <p className="meta">{project.status}<br />{project.organization}</p>
+          <p className="meta">
+            {project.status}<br />{project.organization}
+            {project.supervisor && <> · <MentorLink person={project.supervisor} /></>}
+          </p>
           {project.links.length > 0 && <LinkRow links={project.links} />}
           <p><strong>{project.question}</strong></p>
           <p>{project.summary}</p>
@@ -55,7 +58,9 @@ function ResearchPage() {
 
       <section className="research-entry" id={currentResearch.id} tabIndex={-1}>
         <h2>{currentResearch.title}</h2>
-        <p className="meta">{currentResearch.status} · Prof. Sri Krishna Kumar</p>
+        <p className="meta">
+          {currentResearch.status} · <MentorLink person={currentResearch.supervisor} />
+        </p>
         <p>{currentResearch.description}</p>
       </section>
 

@@ -1,4 +1,4 @@
-import { LinkRow } from "../components";
+import { LinkRow, MentorLink } from "../components";
 import { experiences } from "../content";
 import "../detail-pages.css";
 
@@ -11,7 +11,12 @@ function ExperiencePage() {
           <div className="meta">{experience.period}</div>
           <div>
             <h2>{experience.title}</h2>
-            <div className="where">{experience.place}</div>
+            <div className="where">
+              {experience.place}
+              {experience.supervisor && <> · <MentorLink person={experience.supervisor} /></>}
+              {experience.mentor && <> · Mentored by <MentorLink person={experience.mentor} /></>}
+              {experience.mode && <> · {experience.mode}</>}
+            </div>
             <p>{experience.description}</p>
             {experience.bullets && (
               <ul>

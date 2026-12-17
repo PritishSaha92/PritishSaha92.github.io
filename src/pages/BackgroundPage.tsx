@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { MentorLink } from "../components";
+import { mentors } from "../mentors";
 import "../detail-pages.css";
 
 function BackgroundPage() {
@@ -37,7 +39,10 @@ function BackgroundPage() {
       </p>
       <h2>Fellowships and programmes</h2>
       <ul>
-        <li>I’m a MARS 4.0 research fellow at the Cambridge AI Safety Hub, working with Prof. Fernando Rosas.</li>
+        <li>
+          I’m a MARS 4.0 research fellow at the Cambridge AI Safety Hub, working with{" "}
+          <MentorLink person={mentors.rosas} />.
+        </li>
         <li>Founders Inc. Canopy selected me to work on latent reasoning, reinforcement learning and model architectures.</li>
         <li>I was one of 2,000 students invited to YC Startup School India from 25,000 applicants.</li>
       </ul>

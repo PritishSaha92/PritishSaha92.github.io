@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { LinkRow } from "../components";
+import { LinkRow, MentorLink } from "../components";
 import { contactEmail, updates } from "../content";
+import { mentors } from "../mentors";
 import { articles, gritPreprint, researchProjects } from "../research-content";
 
 function HomePage() {
@@ -37,19 +38,21 @@ function HomePage() {
         <div id="research-focus" tabIndex={-1}>
           <ul>
             <li>
-              For my <Link to="/research/#lavida">bachelor’s thesis</Link>, I studied how rewards
-              assign credit to different solutions to the same maths problem. At{" "}
+              For my <Link to="/research/#lavida">bachelor’s thesis</Link> with{" "}
+              <MentorLink person={mentors.goyal} />, I studied how rewards assign credit to
+              different solutions to the same maths problem. At{" "}
               <Link to="/experience/#turboml">TurboML</Link>, I explored how a model could fix a
               mistake without starting over. For <Link to="/research/#halo">Halo</Link>, I trained
               a policy to decide when to check an answer, look it up, or abstain.
             </li>
             <li>
               As a <Link to="/research/#predictive-state">MARS fellow</Link> at the Cambridge AI
-              Safety Hub, I work with Prof. Fernando Rosas on agent memory. Which beliefs can we
+              Safety Hub, I work with <MentorLink person={mentors.rosas} /> on agent memory. Which beliefs can we
               read from a model’s hidden states, and which ones guide its decisions when its goal changes?
             </li>
             <li>
-              For my <Link to="/research/#mtp">master’s thesis</Link> with Prof. Sri Krishna Kumar,
+              For my <Link to="/research/#mtp">master’s thesis</Link> with{" "}
+              <MentorLink person={mentors.kumar} />,
               I study how agents coordinate decisions with limited data and uncertain estimates.
               If a crew is already on site for one repair, what else should they fix while they’re there?
             </li>

@@ -24,8 +24,8 @@ a {
   text-decoration-thickness: 1px;
 }
 a:hover, a:focus-visible { text-decoration: underline; }
-p a, li a { text-decoration: underline; text-decoration-color: #96bdb6; }
-p a:hover, li a:hover { text-decoration-color: currentColor; }
+p a, li a, .mentor-link { text-decoration: underline; text-decoration-color: #96bdb6; }
+p a:hover, li a:hover, .mentor-link:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid #ad6234; outline-offset: 4px; }
 [tabindex="-1"]:focus { outline: none; }
 .sr-only {
