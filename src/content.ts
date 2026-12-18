@@ -139,6 +139,7 @@ export const experiences = [
     id: "turboml",
     place: "TurboML (Puch AI)",
     mentor: mentors.jain,
+    mode: "Remote",
     description:
       "I explored how a language model could correct a mistake in its reasoning while keeping the steps it got right.",
   },
