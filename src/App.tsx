@@ -2,6 +2,7 @@ import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { contactEmail } from "./content";
 import { updatePageMetadata } from "./site-metadata";
+import ThemeToggle from "./ThemeToggle";
 import BackgroundPage from "./pages/BackgroundPage";
 import BlogPage from "./pages/BlogPage";
 import CvPage from "./pages/CvPage";
@@ -122,6 +123,7 @@ function App({ copyrightYear }: { copyrightYear: number }) {
               CV
             </NavLink>
           </nav>
+          <ThemeToggle />
         </div>
       </header>
       <main id="main-content" className="site-main" tabIndex={-1}>
