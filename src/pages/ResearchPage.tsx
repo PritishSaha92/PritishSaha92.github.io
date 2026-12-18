@@ -28,6 +28,7 @@ function ResearchPage() {
         <article className="research-entry" id={project.id} key={project.id} tabIndex={-1}>
           <h2>{project.title}</h2>
           <p className="meta">
+            {project.programme && <><a href={project.programme.href}>{project.programme.label}</a> · </>}
             {project.status}<br />{project.organization}
             {project.supervisor && <> · <MentorLink person={project.supervisor} /></>}
           </p>

@@ -22,6 +22,7 @@ export const articles = {
   },
 };
 
+export const marsProgramme = { label: "MARS 4.0", href: "https://caish.org/mars" };
 export const gritPreprint = { label: "Preprint", href: "https://arxiv.org/abs/2601.00231" };
 
 export const btpLinks: LinkItem[] = [
@@ -36,6 +37,7 @@ export const btpLinks: LinkItem[] = [
 export type ResearchProject = {
   id: string;
   shortTitle: string;
+  programme?: LinkItem;
   status: string;
   organization: string;
   supervisor?: LinkItem;
@@ -122,7 +124,8 @@ export const researchProjects: ResearchProject[] = [
   {
     id: "predictive-state",
     shortTitle: "MARS",
-    status: "MARS 4.0 · Ongoing research",
+    programme: marsProgramme,
+    status: "Ongoing research",
     organization: "Cambridge AI Safety Hub",
     supervisor: mentors.rosas,
     title: "Predictive memory for decisions",

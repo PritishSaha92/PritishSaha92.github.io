@@ -89,7 +89,9 @@ function HomePage() {
             </Link>
             <div>
               <h3><Link to={`/research/#${work.id}`}>{work.title}</Link></h3>
-              <div className="meta">{work.status}</div>
+              <div className="meta">
+                {work.programme && `${work.programme.label} · `}{work.status}
+              </div>
               <p>{work.highlight}</p>
               <LinkRow links={work.links.length ? work.links : [{ label: "Research notes", href: `/research/#${work.id}` }]} />
             </div>

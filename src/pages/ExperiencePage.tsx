@@ -10,7 +10,11 @@ function ExperiencePage() {
         <article className="entry timeline" id={experience.id} key={experience.place} tabIndex={-1}>
           <div className="meta">{experience.period}</div>
           <div>
-            <h2>{experience.title}</h2>
+            <h2>
+              {experience.titleHref
+                ? <a href={experience.titleHref}>{experience.title}</a>
+                : experience.title}
+            </h2>
             <div className="where">
               {experience.place}
               {experience.supervisor && <> · <MentorLink person={experience.supervisor} /></>}

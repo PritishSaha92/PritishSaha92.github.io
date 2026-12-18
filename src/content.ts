@@ -1,4 +1,4 @@
-import { articles, btpLinks, gritPreprint } from "./research-content";
+import { articles, btpLinks, gritPreprint, marsProgramme } from "./research-content";
 import { mentors } from "./mentors";
 
 export type LinkItem = {
@@ -92,7 +92,8 @@ export const experiences = [
   },
   {
     period: "Dec 2025–Present",
-    title: "MARS 4.0 Fellow",
+    title: `${marsProgramme.label} Fellow`,
+    titleHref: marsProgramme.href,
     place: "Cambridge AI Safety Hub",
     supervisor: mentors.rosas,
     mode: "Hybrid",
