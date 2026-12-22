@@ -133,7 +133,7 @@ export const researchProjects: ResearchProject[] = [
     summary:
       "When an agent can only see part of its environment, it has to rely on memory. In MARS, I study how training it to earn a reward changes what it remembers.",
     findings: [
-      "In early experiments, I could recover Bayesian beliefs from a transformer’s hidden states. That left me wondering which of those beliefs actually guide its decisions.",
+      "In early experiments, I could recover Bayesian beliefs from a transformer’s hidden states. I’m now interested in what happens when an agent struggles with a new goal. Has it forgotten something useful, or has it simply not learned how to use what it remembers?",
       "I built benchmarks where I can calculate what an agent should believe and how it should act, including when it’s worth paying for another observation.",
     ],
     highlight: "I’m studying how learning from rewards changes what an agent remembers and how it uses that memory when its goal changes.",
