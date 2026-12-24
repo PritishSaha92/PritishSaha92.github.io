@@ -13,16 +13,16 @@ export const contactEmail = "pritish171@gmail.com";
 
 export const updates = [
   {
-    date: "Dec 2026",
-    dateTime: "2026-12-24",
-    text: "I added a four-bit puzzle to my GRPO paper and updated the illustrated article.",
-    href: articles.grpo.href,
-  },
-  {
-    date: "Dec 2026",
-    dateTime: "2026-12",
+    date: articles.halo.date,
+    dateTime: articles.halo.dateTime,
     text: "I released my model and experiments for the White Circle Halo competition.",
     href: articles.halo.href,
+  },
+  {
+    date: articles.grpo.date,
+    dateTime: articles.grpo.dateTime,
+    text: "I shared the code and an illustrated write-up of my bachelor’s thesis on reward shaping in GRPO.",
+    href: articles.grpo.href,
   },
   {
     date: "Jul 2026",

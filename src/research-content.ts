@@ -2,15 +2,6 @@ import type { LinkItem } from "./content";
 import { mentors } from "./mentors";
 
 export const articles = {
-  grpo: {
-    title: "Which Wrong Answers Get Rewarded?",
-    href: "https://pritishsaha92.github.io/predictive-is-not-actionable/",
-    date: "Updated Dec 2026",
-    dateTime: "2026-12-24",
-    description:
-      "I penalized 650 wrong maths answers, yet 32 still had positive advantages after GRPO normalized the rewards. A four-bit lock helped me understand when it pays to give a near miss more credit.",
-    image: "/images/research/grpo-credit-assignment.png",
-  },
   halo: {
     title: "When should a language model trust its own answer?",
     href: "https://huggingface.co/spaces/Pritish92/halo-when-to-verify",
@@ -19,6 +10,15 @@ export const articles = {
     description:
       "I trained a policy to decide when a language model should answer. What surprised me was how much a pair of parentheses could change that decision.",
     image: "/images/research/halo-live-comparison.png",
+  },
+  grpo: {
+    title: "Which Wrong Answers Get Rewarded?",
+    href: "https://pritishsaha92.github.io/predictive-is-not-actionable/",
+    date: "Nov 2026",
+    dateTime: "2026-11",
+    description:
+      "I penalized 650 wrong maths answers, yet 32 still had positive advantages after GRPO normalized the rewards. A four-bit lock helped me understand when it pays to give a near miss more credit.",
+    image: "/images/research/grpo-credit-assignment.png",
   },
 };
 
