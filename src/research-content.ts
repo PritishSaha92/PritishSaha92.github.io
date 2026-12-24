@@ -2,23 +2,23 @@ import type { LinkItem } from "./content";
 import { mentors } from "./mentors";
 
 export const articles = {
+  grpo: {
+    title: "Which Wrong Answers Get Rewarded?",
+    href: "https://pritishsaha92.github.io/predictive-is-not-actionable/",
+    date: "Updated Dec 2026",
+    dateTime: "2026-12-24",
+    description:
+      "I penalized 650 wrong maths answers, yet 32 still had positive advantages after GRPO normalized the rewards. A four-bit lock helped me understand when it pays to give a near miss more credit.",
+    image: "/images/research/grpo-credit-assignment.png",
+  },
   halo: {
     title: "When should a language model trust its own answer?",
     href: "https://huggingface.co/spaces/Pritish92/halo-when-to-verify",
-    date: "December 2026",
+    date: "Dec 2026",
     dateTime: "2026-12",
     description:
-      "I trained a model to decide when to double-check its work. What I didn’t expect was that a pair of parentheses could change whether it answered at all.",
+      "I trained a policy to decide when a language model should answer. What surprised me was how much a pair of parentheses could change that decision.",
     image: "/images/research/halo-live-comparison.png",
-  },
-  grpo: {
-    title: "Predictive Is Not Actionable",
-    href: "https://pritishsaha92.github.io/predictive-is-not-actionable/",
-    date: "November 2026",
-    dateTime: "2026-11",
-    description:
-      "If two solutions to a maths problem are both wrong, does it matter which one gets the larger penalty? I shuffled the penalties to see what changed inside GRPO.",
-    image: "/images/research/grpo-credit-assignment.png",
   },
 };
 
@@ -46,7 +46,16 @@ export type ResearchProject = {
   summary: string;
   findings: string[];
   highlight: string;
-  note?: { label: string; text: string };
+  note?: {
+    label: string;
+    text: string;
+    comparison?: {
+      caption: string;
+      columns: string[];
+      rows: string[][];
+      takeaway: string;
+    };
+  };
   image?: string;
   imageAlt?: string;
   imageWidth?: number;
@@ -70,13 +79,14 @@ export const researchProjects: ResearchProject[] = [
     shortTitle: "Halo",
     status: "White Circle Halo Competition · December 2026",
     organization: "Independent research · gpt-oss track",
-    title: "Learning when to verify an answer",
-    question: "When is it worth checking an answer?",
+    title: "Learning when to answer",
+    question: "When should a model answer, and when should it hold back?",
     summary:
-      "If a model makes an arithmetic mistake, I’d like it to try the calculation again. If it gets a town’s name wrong, I’d rather it look it up. I kept gpt-oss-20b frozen and trained a small LoRA adapter to choose whether to keep the answer, check it, search Wikipedia, or abstain.",
+      "I kept gpt-oss-20b frozen and trained a small LoRA adapter to choose whether to keep the model’s first answer, check it, search Wikipedia or abstain.",
     findings: [
       "I modified Halo’s offline GRPO trainer to subtract the mean reward in each group. I compared it with supervised fine-tuning on the same 11,111 examples across three training seeds.",
       "On 1,500 held-out questions, the selected GRPO checkpoint gave 12.6 more correct answers per 100 attempts than prompting under the original grader. It generated 20% fewer tokens.",
+      "How much did checking and searching help? In a separate replay, I kept the policy’s abstentions but used its first answer whenever it wanted to check or search. Utility barely changed, from 0.291 to 0.285.",
       "I held stated confidence at 99% for 100 development questions. Putting the same answer in parentheses raised the abstention rate by 53 percentage points for GRPO, 25 for supervised fine-tuning and 18 for prompting.",
     ],
     note: {
@@ -103,22 +113,34 @@ export const researchProjects: ResearchProject[] = [
     organization: "Complex Networks Research Group · IIT Kharagpur",
     supervisor: mentors.goyal,
     title: "Reward shaping and credit assignment",
-    question: "If two solutions are wrong, does it matter which one gets the larger penalty?",
+    question: "If two answers are wrong, does it matter which one gets more credit?",
     summary:
-      "For my bachelor’s thesis, I studied how rewards assign credit to mathematical solutions after GRPO normalizes the rewards for each problem.",
+      "For my bachelor’s thesis, I trained a scorer to recognise correct maths solutions, then used it to rank wrong ones. With one run per method, I saw no clear accuracy gain over rewarding correctness alone. I later found that a bug in the trainer prevented it from clearing or clipping the scorer’s gradients.",
     findings: [
-      "I extended TRL’s GRPO trainer to fine-tune Qwen2.5-Math-7B with LoRA and audited 4,000 MATH-500 completions.",
-      "I derived an exact baseline for the expected squared norm of the residual gradient when penalties are assigned at random. At a fixed checkpoint, I replayed the 185 groups that contained both correct and incorrect answers.",
-      "Shuffling penalties among wrong answers to the same problem preserved alignment with correctness. Across 32 shuffles, the median change in the full gradient was 24.8% of its original norm.",
+      "I then audited 4,000 solutions from Qwen2.5-Math-7B on MATH-500. Of the 650 wrong answers I penalized, 32 still had positive advantages under GRPO. Even after the penalty, they scored above the average for their problem.",
+      "I derived an exact baseline for randomly assigned penalties. At one checkpoint, I replayed gradients for 185 groups containing both right and wrong answers. Across 32 shuffles of the penalties among wrong answers, the median change was 24.8% of the original gradient’s norm. Two random shuffles differed by almost as much, with a median of 23.9% on the same scale.",
     ],
-    highlight: "In a replay at one checkpoint, shuffling penalties among wrong answers changed the gradient by a median of 24.8% of its original norm.",
+    note: {
+      label: "Does partial credit help learning?",
+      text: "I trained two policies to open a lock that accepts only 1111. I gave smaller penalties to codes with fewer wrong bits. Then I compared that approach with shuffling the same penalties and with rewarding only the correct code.",
+      comparison: {
+        caption: "Effect of partial credit on success after 50 updates, in percentage points averaged over 256 paired seeds.",
+        columns: ["Policy", "vs. shuffled penalties", "vs. binary rewards"],
+        rows: [
+          ["One score per bit", "+22.8", "+13.0"],
+          ["One score per code", "−1.0", "−9.3"],
+        ],
+        takeaway: "When the policy learned each bit separately, it could use what it learned from near misses like 1110. With a separate score for each code, rewarding only 1111 worked best. I’m still curious whether a learned scorer can spot useful near misses in maths.",
+      },
+    },
+    highlight: "If only 1111 opens a lock, should 1110 get more credit than 0000? I found that the answer depends on how the policy represents the problem.",
     image: articles.grpo.image,
     imageWidth: 1485,
     imageHeight: 648,
     imageAlt:
       "Two-panel gradient audit: penalty shuffles change residual-gradient direction; learned and length-based penalties are compared with their own exact random-assignment references.",
     caption:
-      "The grey points show shuffled penalties. The replay shows how credit assignment changes. Whether that helps the model solve new problems remains open.",
+      "Each grey dot represents one shuffle of the penalties among wrong answers. The left panel shows the size and direction of the residual gradient. The right panel compares its squared length with the exact average under random assignment for each rule.",
     links: btpLinks,
   },
   {

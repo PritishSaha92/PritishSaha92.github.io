@@ -14,15 +14,15 @@ export const contactEmail = "pritish171@gmail.com";
 export const updates = [
   {
     date: "Dec 2026",
+    dateTime: "2026-12-24",
+    text: "I added a four-bit puzzle to my GRPO paper and updated the illustrated article.",
+    href: articles.grpo.href,
+  },
+  {
+    date: "Dec 2026",
     dateTime: "2026-12",
     text: "I released my model and experiments for the White Circle Halo competition.",
     href: articles.halo.href,
-  },
-  {
-    date: "Nov 2026",
-    dateTime: "2026-11",
-    text: "I shared the code and an illustrated walkthrough of my bachelor’s thesis on GRPO.",
-    href: articles.grpo.href,
   },
   {
     date: "Jul 2026",
@@ -44,7 +44,7 @@ export const publications = [
     venue: "Manuscript · Bachelor’s thesis at IIT Kharagpur",
     authors: ["Pritish Saha"],
     description:
-      "I tested how the training gradient changes when I shuffle penalties among wrong answers to the same maths problem.",
+      "I show why some wrong answers still get positive advantages after GRPO normalizes rewards, then use a four-bit puzzle to test when giving partial credit helps a policy learn.",
     links: btpLinks,
   },
   {
@@ -106,7 +106,7 @@ export const experiences = [
     place: "Complex Networks Research Group (CNeRG), IIT Kharagpur",
     supervisor: mentors.goyal,
     description:
-      "I extended TRL’s GRPO trainer to study how a maths model learns from wrong answers. I then replayed training examples to measure how assigning different penalties changed the gradient.",
+      "I extended TRL’s GRPO trainer for Qwen2.5-Math-7B and replayed gradients on saved solutions to see how penalties changed the update. I then tested whether giving partial credit helped two simple policies learn to open a four-bit lock.",
     links: btpLinks,
   },
   {
@@ -169,7 +169,7 @@ export const appliedProjects = [
     title: "GenAI analytics dashboard",
     meta: "3rd Place · General Championship Data Analytics, IIT Kharagpur",
     description:
-      "I led Patel Hall’s team in building a dashboard for asking questions about data in plain language. It generates and repairs SQL and helps identify useful business metrics. We evaluated it on synthetic data.",
+      "I led Patel Hall’s team in building a dashboard that suggests business metrics and turns plain-language questions into SQL. It can also fix failed queries. Our text-to-SQL system achieved 90% execution accuracy on 50 queries from the BIRD benchmark.",
     links: [
       {
         label: "Presentation",

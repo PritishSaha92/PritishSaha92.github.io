@@ -8,10 +8,10 @@ function ResearchPage() {
     <div className="reading">
       <h1>Research</h1>
       <p>
-        I study how models learn from rewards. For instance, should a small arithmetic slip
-        get the same penalty as a completely wrong approach? In my bachelor’s thesis, I looked
-        at how penalties affect the training gradient. The question I’m left with is whether
-        distinguishing between mistakes helps a model solve new problems.
+        I study how models learn from rewards. Should a small arithmetic slip get the same
+        penalty as a completely wrong approach? On a four-bit puzzle, I found that giving
+        partial credit for a near miss helped one policy and hurt another. I’m curious
+        whether a maths model can learn to tell which parts of a wrong solution are worth keeping.
       </p>
       <p>
         I’m also interested in what an agent needs to remember. If its goal changes or a
@@ -53,6 +53,25 @@ function ResearchPage() {
           )}
           {project.note && (
             <p><strong>{project.note.label}</strong> {project.note.text}</p>
+          )}
+          {project.note?.comparison && (
+            <>
+              <table className="comparison">
+                <caption>{project.note.comparison.caption}</caption>
+                <thead>
+                  <tr>{project.note.comparison.columns.map((label) => <th key={label} scope="col">{label}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {project.note.comparison.rows.map(([label, ...values]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {values.map((value, index) => <td key={index}>{value}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p>{project.note.comparison.takeaway}</p>
+            </>
           )}
         </article>
       ))}

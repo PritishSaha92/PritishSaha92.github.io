@@ -11,13 +11,13 @@ export const pages = [
     path: "/research/",
     title: "Research · Pritish Saha",
     description:
-      "Pritish Saha’s research on credit assignment, answer verification, agent memory, efficient fine-tuning and coordinated decisions in reinforcement learning.",
+      "Pritish Saha’s research on learning from mistakes, deciding when to answer, agent memory, efficient fine-tuning and coordinated decisions in reinforcement learning.",
   },
   {
     path: "/blog/",
     title: "Blog · Pritish Saha",
     description:
-      "Illustrated articles by Pritish Saha on teaching language models when to verify answers and studying credit assignment in GRPO.",
+      "Illustrated articles by Pritish Saha on which wrong answers get credit in GRPO and how language models learn when to answer or abstain.",
   },
   {
     path: "/projects/",

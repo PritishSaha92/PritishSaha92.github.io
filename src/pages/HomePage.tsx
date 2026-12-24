@@ -30,20 +30,20 @@ function HomePage() {
           reinforcement learning and language model post-training.
         </p>
         <p>
-          When a model gets the right answer, what has it actually learned? I’m especially
-          interested in how agents pick up reasoning skills from experience and combine them
-          to solve new problems.
+          When a model gets the right answer, what has it actually learned? I’m interested in
+          how agents learn from their mistakes, pick up reasoning skills from experience and
+          use what they’ve learned when the problem changes.
         </p>
 
         <div id="research-focus" tabIndex={-1}>
           <ul>
             <li>
               For my <Link to="/research/#lavida">bachelor’s thesis</Link> with{" "}
-              <MentorLink person={mentors.goyal} />, I studied how rewards assign credit to
-              different solutions to the same maths problem. At{" "}
+              <MentorLink person={mentors.goyal} />, I studied how a maths model learns
+              when some mistakes carry a larger penalty than others. At{" "}
               <Link to="/experience/#turboml">TurboML</Link>, I explored how a model could fix a
               mistake without starting over. For <Link to="/research/#halo">Halo</Link>, I trained
-              a policy to decide when to check an answer, look it up, or abstain.
+              a policy to decide when to give an answer, double-check it, look it up or abstain.
             </li>
             <li>
               As a <Link to="/research/#predictive-state">MARS fellow</Link> at the Cambridge AI
@@ -62,7 +62,7 @@ function HomePage() {
           At <Link to="/experience/#raapid">RAAPID</Link>, I helped develop{" "}
           <Link to="/research/#grit">GRIT</Link>, a method that uses the curvature of the loss
           to guide fine-tuning. I’m the first author of the <a href={gritPreprint.href}>preprint</a>{" "}
-          and wrote Triton kernels for the optimizer.
+          and prototyped Triton kernels for the optimizer.
         </p>
         <p>
           I graduate in May 2027 and I’m looking for full-time roles in ML research and engineering.

@@ -4,7 +4,7 @@ export const mentors = {
     href: "https://cse.iitkgp.ac.in/~pawang/",
   },
   rosas: {
-    label: "Prof. Fernando Rosas",
+    label: "Dr. Fernando Rosas",
     href: "https://profiles.sussex.ac.uk/p555273-fernando-rosas",
   },
   kumar: {

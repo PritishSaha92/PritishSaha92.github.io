@@ -14,12 +14,28 @@
 .research-entry p:not(.meta) { margin-top: .9rem; }
 .research-entry figure { margin-top: 1.4rem; }
 .research-entry img { width: auto; max-height: 22rem; margin: auto; cursor: zoom-in; }
-figcaption {
+figcaption, .comparison caption {
   font-size: .87rem;
   line-height: 1.5;
   color: var(--muted);
   margin-top: .72rem;
 }
+.comparison {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.comparison caption { text-align: left; padding-bottom: .45rem; }
+.comparison th, .comparison td {
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  padding: .55rem 0 .55rem .6rem;
+}
+.comparison th { font-weight: 600; vertical-align: bottom; }
+.comparison th:first-child { text-align: left; padding-left: 0; }
+.comparison tbody th { font-weight: 400; }
 .entry, .blog-entry { margin-top: 1.65rem; }
 .entry h2 { font-size: 1.27rem; margin-bottom: .32rem; }
 .entry p { margin-top: .62rem; }
