@@ -53,7 +53,7 @@ function HomePage() {
             <li>
               For my <Link to="/research/#mtp">master’s thesis</Link> with{" "}
               <MentorLink person={mentors.kumar} />,
-              I study how agents coordinate decisions with limited data and uncertain estimates.
+              I study how an RL agent can use the structure of a problem to make better decisions.
               If a crew is already on site for one repair, what else should they fix while they’re there?
             </li>
           </ul>

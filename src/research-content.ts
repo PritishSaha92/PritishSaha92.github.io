@@ -70,7 +70,7 @@ export const currentResearch = {
   status: "Master’s thesis · IIT Kharagpur",
   supervisor: mentors.kumar,
   description:
-    "Combining several repairs in one visit can save money. Waiting for the next visit can also make a fault more expensive to fix. I study how an RL agent can use what we know about these shared costs to decide when to act, especially when its estimates are uncertain.",
+    "A maintenance crew can save money by doing several repairs in one visit, but waiting to group them together can increase the risk of failure. I study when accounting for shared visit costs helps an RL agent decide what to inspect or repair now and what can wait.",
 };
 
 export const researchProjects: ResearchProject[] = [
