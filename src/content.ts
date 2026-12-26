@@ -44,7 +44,7 @@ export const publications = [
     venue: "Manuscript · Bachelor’s thesis at IIT Kharagpur",
     authors: ["Pritish Saha"],
     description:
-      "I show why some wrong answers still get positive advantages after GRPO normalizes rewards, then use a four-bit puzzle to test when giving partial credit helps a policy learn.",
+      "I show why some wrong answers still get positive advantages after GRPO normalises rewards, then use a four-bit lock to test when partial credit helps a policy learn.",
     links: btpLinks,
   },
   {

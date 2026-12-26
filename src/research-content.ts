@@ -8,7 +8,7 @@ export const articles = {
     date: "Dec 2026",
     dateTime: "2026-12",
     description:
-      "I trained a policy to decide when a language model should answer. What surprised me was how much a pair of parentheses could change that decision.",
+      "I trained a policy to decide when to answer. Why did it so often hold back when the answer contained parentheses?",
     image: "/images/research/halo-live-comparison.png",
   },
   grpo: {
@@ -17,7 +17,7 @@ export const articles = {
     date: "Nov 2026",
     dateTime: "2026-11",
     description:
-      "I penalized 650 wrong maths answers, yet 32 still had positive advantages after GRPO normalized the rewards. A four-bit lock helped me understand when it pays to give a near miss more credit.",
+      "I penalised 650 wrong maths answers. Why did 32 still get positive credit under GRPO? And when does it help to reward a near miss?",
     image: "/images/research/grpo-credit-assignment.png",
   },
 };
@@ -80,25 +80,26 @@ export const researchProjects: ResearchProject[] = [
     status: "White Circle Halo Competition · December 2026",
     organization: "Independent research · gpt-oss track",
     title: "Learning when to answer",
-    question: "When should a model answer, and when should it hold back?",
+    question: "How much did the grading rules shape the policy I trained?",
     summary:
-      "I kept gpt-oss-20b frozen and trained a small LoRA adapter to choose whether to keep the model’s first answer, check it, search Wikipedia or abstain.",
+      "I trained a LoRA policy to decide whether to keep a frozen gpt-oss-20b model’s first answer, check it, search Wikipedia or abstain.",
     findings: [
-      "I modified Halo’s offline GRPO trainer to subtract the mean reward in each group. I compared it with supervised fine-tuning on the same 11,111 examples across three training seeds.",
-      "On 1,500 held-out questions, the selected GRPO checkpoint gave 12.6 more correct answers per 100 attempts than prompting under the original grader. It generated 20% fewer tokens.",
-      "How much did checking and searching help? In a separate replay, I kept the policy’s abstentions but used its first answer whenever it wanted to check or search. Utility barely changed, from 0.291 to 0.285.",
-      "I held stated confidence at 99% for 100 development questions. Putting the same answer in parentheses raised the abstention rate by 53 percentage points for GRPO, 25 for supervised fine-tuning and 18 for prompting.",
+      "I modified Halo’s offline GRPO trainer to subtract each group’s mean reward without rescaling. I compared GRPO with supervised fine-tuning on the same 11,111 examples across three training seeds.",
+      "My grader rejected “Monkey (a type of primate)” when the answer key said “Monkey”. Across TriviaQA and HotpotQA, the policy withheld all 306 first answers that contained parentheses.",
+      "Was it reacting to the extra words or just the punctuation? On 100 development questions, I changed answers like “Silicon” to “(Silicon)” and held stated confidence at 99%. Abstention rose by 53 percentage points for GRPO, 25 for supervised fine-tuning and 18 for prompting.",
+      "Under the original grader, one selected GRPO checkpoint got 12.6 more answers right per 100 attempts than prompting alone and generated 20% fewer tokens.",
+      "How much did checking and searching help? In a separate replay, I kept the policy’s abstentions but used its first answer whenever it chose to check or search. Utility barely changed, from 0.291 to 0.285.",
     ],
     note: {
-      label: "How much did the grader matter?",
-      text: "In a separate comparison, I gave credit for plausible answers the grader had rejected. GRPO’s lead over supervised fine-tuning was no longer clear. Those grading decisions still need an independent check.",
+      label: "What if the grader had accepted those answers?",
+      text: "When I gave credit for plausible answers the grader had rejected, GRPO’s lead over supervised fine-tuning was no longer clear. Those grading decisions still need an independent check.",
     },
-    highlight: "Even with stated confidence fixed at 99%, putting the same answer in parentheses made the policy much more likely to withhold it.",
+    highlight: "I held stated confidence at 99% and put the same answers in parentheses. Across 100 questions, my GRPO policy’s abstention rate rose by 53 percentage points.",
     image: articles.halo.image,
     imageWidth: 1920,
     imageHeight: 960,
-    imageAlt: "Utility rose in all three question categories. Correct answers per 100 attempts rose from 26.7 to 39.3 under the original grader.",
-    caption: "Each policy had 4,500 attempts across 1,500 questions. The score rewards correct answers and accounts for mistakes, tokens and searches.",
+    imageAlt: "Compared with prompting, the trained policy gained 0.300 utility per decision on maths, 0.268 on factual questions and 0.101 on multi-hop questions. Correct answers per 100 attempts rose from 26.7 to 39.3 and wrong answers fell from 6.6 to 3.3.",
+    caption: "I compared the full policy with prompting on 1,500 held-out questions. Across 4,500 attempts per policy, correct answers rose from 26.7 to 39.3 per 100 attempts.",
     links: [
       { label: "Write-up", href: articles.halo.href },
       { label: "Code", href: "https://github.com/PritishSaha92/halo/tree/submission/competition" },
@@ -115,14 +116,15 @@ export const researchProjects: ResearchProject[] = [
     title: "Reward shaping and credit assignment",
     question: "If two answers are wrong, does it matter which one gets more credit?",
     summary:
-      "For my bachelor’s thesis, I trained a scorer to recognise correct maths solutions, then used it to rank wrong ones. With one run per method, I saw no clear accuracy gain over rewarding correctness alone. I later found that a bug in the trainer prevented it from clearing or clipping the scorer’s gradients.",
+      "For my bachelor’s thesis, I trained a scorer on a maths model’s hidden states to tell right from wrong. I then used it to decide which of two wrong solutions deserved more credit. What bothered me was that I’d never trained it to make that second judgement.",
     findings: [
-      "I then audited 4,000 solutions from Qwen2.5-Math-7B on MATH-500. Of the 650 wrong answers I penalized, 32 still had positive advantages under GRPO. Even after the penalty, they scored above the average for their problem.",
+      "With one run per method, I saw no clear accuracy gain over rewarding correctness alone. I later found a bug in the trainer. It neither cleared nor clipped the scorer’s gradients.",
+      "I went back through 4,000 solutions from Qwen2.5-Math-7B on MATH-500. Of the 650 wrong answers I penalised, 32 still had positive advantages under GRPO because they scored above the mean for their problem.",
       "I derived an exact baseline for randomly assigned penalties. At one checkpoint, I replayed gradients for 185 groups containing both right and wrong answers. Across 32 shuffles of the penalties among wrong answers, the median change was 24.8% of the original gradient’s norm. Two random shuffles differed by almost as much, with a median of 23.9% on the same scale.",
     ],
     note: {
       label: "Does partial credit help learning?",
-      text: "I trained two policies to open a lock that accepts only 1111. I gave smaller penalties to codes with fewer wrong bits. Then I compared that approach with shuffling the same penalties and with rewarding only the correct code.",
+      text: "The replay couldn’t tell me which ranking would help the model learn. So I built a four-bit lock that only 1111 opens. I gave smaller penalties to codes with fewer wrong bits and compared that with shuffling the penalties or rewarding only the correct code.",
       comparison: {
         caption: "Effect of partial credit on success after 50 updates, in percentage points averaged over 256 paired seeds.",
         columns: ["Policy", "vs. shuffled penalties", "vs. binary rewards"],
@@ -130,7 +132,7 @@ export const researchProjects: ResearchProject[] = [
           ["One score per bit", "+22.8", "+13.0"],
           ["One score per code", "−1.0", "−9.3"],
         ],
-        takeaway: "When the policy learned each bit separately, it could use what it learned from near misses like 1110. With a separate score for each code, rewarding only 1111 worked best. I’m still curious whether a learned scorer can spot useful near misses in maths.",
+        takeaway: "A policy that learns each bit separately can reuse the first three bits of 1110. When the policy scored each code separately, pass/fail rewards worked best. I knew which mistakes were near misses on the lock. Can a scorer recognise them in a maths solution?",
       },
     },
     highlight: "If only 1111 opens a lock, should 1110 get more credit than 0000? I found that the answer depends on how the policy represents the problem.",
@@ -138,7 +140,7 @@ export const researchProjects: ResearchProject[] = [
     imageWidth: 1485,
     imageHeight: 648,
     imageAlt:
-      "Two-panel gradient audit: penalty shuffles change residual-gradient direction; learned and length-based penalties are compared with their own exact random-assignment references.",
+      "Shuffling penalties changes the direction of the residual gradient. The second plot compares the learned and length-based penalties with their own random baselines.",
     caption:
       "Each grey dot represents one shuffle of the penalties among wrong answers. The left panel shows the size and direction of the residual gradient. The right panel compares its squared length with the exact average under random assignment for each rule.",
     links: btpLinks,
@@ -153,12 +155,12 @@ export const researchProjects: ResearchProject[] = [
     title: "Predictive memory for decisions",
     question: "Can an agent reuse what it remembers when its goal changes?",
     summary:
-      "When an agent can only see part of its environment, it has to rely on memory. In MARS, I study how training it to earn a reward changes what it remembers.",
+      "In early experiments, I could recover Bayesian beliefs from a transformer’s hidden states. I’m interested in whether those beliefs still guide its decisions after reward training.",
     findings: [
-      "In early experiments, I could recover Bayesian beliefs from a transformer’s hidden states. I’m now interested in what happens when an agent struggles with a new goal. Has it forgotten something useful, or has it simply not learned how to use what it remembers?",
+      "If an agent struggles with a new goal, has it forgotten something useful, or has it simply not learnt how to use what it remembers?",
       "I built benchmarks where I can calculate what an agent should believe and how it should act, including when it’s worth paying for another observation.",
     ],
-    highlight: "I’m studying how learning from rewards changes what an agent remembers and how it uses that memory when its goal changes.",
+    highlight: "When an agent’s goal changes, a drop in accuracy alone can’t tell me whether it forgot something useful or had trouble using what it remembered.",
     image: "/images/research/mars-observation-regimes.png",
     imageWidth: 1512,
     imageHeight: 840,

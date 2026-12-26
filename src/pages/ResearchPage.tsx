@@ -8,14 +8,13 @@ function ResearchPage() {
     <div className="reading">
       <h1>Research</h1>
       <p>
-        I study how models learn from rewards. Should a small arithmetic slip get the same
-        penalty as a completely wrong approach? On a four-bit puzzle, I found that giving
-        partial credit for a near miss helped one policy and hurt another. I’m curious
-        whether a maths model can learn to tell which parts of a wrong solution are worth keeping.
+        I study how reinforcement learning changes a model’s decisions. I’m particularly
+        interested in which mistakes a model can learn from and how to recognise them.
       </p>
       <p>
-        I’m also interested in what an agent needs to remember. If its goal changes or a
-        different model takes over, is the information it kept still useful?
+        I also study how agents use what they remember when their goals change. In my
+        master’s thesis, I’m exploring how the structure of a problem can help an agent
+        decide which repairs to schedule together.
       </p>
       <nav className="contents" aria-label="Research on this page">
         {researchProjects.map((work) => (

@@ -14,15 +14,13 @@ function BackgroundPage() {
       </p>
       <p>
         My two theses probably sound quite far apart. One is about how language models learn from
-        wrong answers in maths. The other is about scheduling repairs. What I enjoy about both
-        is getting to ask why an agent made a particular choice, then designing a small experiment
-        to find out.
+        wrong answers in maths. The other is about scheduling repairs. In both, I get to ask why
+        an agent made a particular choice and design a small experiment to find out.
       </p>
       <p>
-        In <Link to="/research/#halo">Halo</Link>, I fixed the stated confidence at 99% and
-        tried putting the same answer in parentheses. I was surprised by how much more often
-        the model chose to withhold it. That made me curious about how the grading rules
-        might have shaped its decisions.
+        I especially enjoy the moment when a result makes me question what I was measuring.
+        In <Link to="/research/#halo">Halo</Link>, that happened when I looked at the answers
+        my grader had marked wrong.
       </p>
       <h2>What I’m learning</h2>
       <p id="systems" tabIndex={-1}>
